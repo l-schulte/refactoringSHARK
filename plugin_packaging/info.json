@@ -1,6 +1,6 @@
 {
     "name": "refactoringSHARK",
-    "author": "Leon Schulte",
+    "author": "Lukas Schulte",
     "version": "0.1.0",
     "plugin_type": "rev",
     "linux_libraries": [
