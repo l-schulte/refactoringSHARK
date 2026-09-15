@@ -1,0 +1,87 @@
+{
+    "collections": [
+        {
+            "collection_name": "refactoring",
+            "desc": "Refactorings detected by RefactoringMiner at a revision with references to the touched hunks.",
+            "fields": [
+                {
+                    "type": "ObjectIdType",
+                    "logical_type": "OID",
+                    "field_name": "_id",
+                    "desc": "Identifier of the document."
+                },
+                {
+                    "type": "ObjectIdType",
+                    "logical_type": "RID",
+                    "reference_to": "commit",
+                    "field_name": "commit_id",
+                    "desc": "ObjectID of the commit at which the refactoring was detected."
+                },
+                {
+                    "type": "StringType",
+                    "logical_type": "Name",
+                    "field_name": "detection_tool",
+                    "desc": "Name of the refactoring detection tool, e.g., RefactoringMiner."
+                },
+                {
+                    "type": "StringType",
+                    "logical_type": "Name",
+                    "field_name": "type",
+                    "desc": "Name of the refactoring type."
+                },
+                {
+                    "type": "StringType",
+                    "logical_type": "Text",
+                    "field_name": "description",
+                    "desc": "The description of the refactoring provided by RefactoringMiner."
+                },
+                {
+                    "sub_type": "StructType",
+                    "type": "ArrayType",
+                    "logical_type": "Nested",
+                    "field_name": "hunks",
+                    "desc": "The hunks touched by the refactoring.",
+                    "fields": [
+                        {
+                            "type": "ObjectIdType",
+                            "logical_type": "RID",
+                            "reference_to": "hunk",
+                            "field_name": "hunk_id",
+                            "desc": "Points to the touched hunk."
+                        },
+                        {
+                            "type": "StringType",
+                            "logical_type": "Name",
+                            "field_name": "mode",
+                            "desc": "Side of the refactoring: D (before) or A (after)."
+                        },
+                        {
+                            "type": "IntType",
+                            "logical_type": "Number",
+                            "field_name": "start_line",
+                            "desc": "Start line of the refactoring location."
+                        },
+                        {
+                            "type": "IntType",
+                            "logical_type": "Number",
+                            "field_name": "end_line",
+                            "desc": "End line of the refactoring location."
+                        },
+                        {
+                            "type": "IntType",
+                            "logical_type": "Number",
+                            "field_name": "start_column",
+                            "desc": "Start column of the refactoring location."
+                        },
+                        {
+                            "type": "IntType",
+                            "logical_type": "Number",
+                            "field_name": "end_column",
+                            "desc": "End column of the refactoring location."
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
