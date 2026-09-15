@@ -8,7 +8,7 @@ RefactoringMiner parses, including JavaScript and TypeScript.
 
 - Python 3
 - `pycoSHARK` (`mongoengine`, `pymongo`)
-- Java 17+ and an extracted RefactoringMiner distribution, pointed to by `REFACTORMINER_HOME` or `--refactoringminer-home`
+- Java 21+ and an extracted RefactoringMiner distribution (built with `./gradlew distZip`), pointed to by `REFACTORMINER_HOME` or `--refactoringminer-home`
 
 ## Usage
 
