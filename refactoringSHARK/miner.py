@@ -60,15 +60,24 @@ class RefactoringMiner(object):
                     % (revision, result.returncode, result.stderr.strip())
                 )
 
-            with open(json_path, "r") as handle:
-                output = json.load(handle)
+            try:
+                with open(json_path, "r") as handle:
+                    output = json.load(handle)
+            except Exception as error:
+                message = "failed to parse RefactoringMiner JSON output for commit %s: %s" % (revision, error)
+                if result.stderr and result.stderr.strip():
+                    message += "\nRefactoringMiner stderr:\n%s" % result.stderr.strip()
+                raise MinerError(message)
         finally:
             shutil.rmtree(workdir, ignore_errors=True)
 
-        for commit in output["commits"]:
-            if commit["sha1"].lower() == revision.lower():
-                refactorings = commit["refactorings"]
+        for commit in output.get("commits", []):
+            if commit.get("sha1", "").lower() == revision.lower():
+                refactorings = commit.get("refactorings", [])
                 log.debug("RefactoringMiner reported %d refactorings for %s", len(refactorings), revision)
                 return refactorings
 
-        raise MinerError("commit %s is not part of the RefactoringMiner output" % revision)
+        message = "commit %s is not part of the RefactoringMiner output" % revision
+        if result.stderr and result.stderr.strip():
+            message += "\nRefactoringMiner stderr:\n%s" % result.stderr.strip()
+        raise MinerError(message)

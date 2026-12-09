@@ -22,6 +22,12 @@ def get_commit(vcs_system, revision):
     return Commit.objects.get(vcs_system_ids=vcs_system.id, revision_hash=revision)
 
 
+def get_commits(vcs_system):
+    log.debug("looking up all commits in vcs system %s", vcs_system.id)
+    return list(Commit.objects(vcs_system_ids=vcs_system.id))
+
+
+
 def get_hunk_containers(commit):
     """Build a mapping of file path to the file action and hunks of the commit.
 
