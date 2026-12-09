@@ -10,7 +10,7 @@ if not sys.version_info[0] == 3:
 
 setup(
     name="refactoringSHARK",
-    version="0.1.0",
+    version="1.0.0",
     author="Lukas Schulte",
     description="Collect refactorings with RefactoringMiner",
     install_requires=[

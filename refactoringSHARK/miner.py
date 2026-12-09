@@ -27,7 +27,7 @@ class RefactoringMiner(object):
         self.executable = os.path.join(home, "bin", "RefactoringMiner")
         log.debug("using RefactoringMiner executable %s with timeout %s", self.executable, self.timeout)
 
-    def detect_at_commit(self, repo_path, revision, parent_index=None):
+    def detect_at_commit(self, repo_path, revision):
         """Detect all refactorings at ``revision`` in the repository at ``repo_path``.
 
         Returns the list of refactoring dicts reported by RefactoringMiner for the commit.
@@ -35,10 +35,7 @@ class RefactoringMiner(object):
         workdir = tempfile.mkdtemp(prefix="refactoringSHARK-")
         json_path = os.path.join(workdir, "refactorings.json")
 
-        command = [self.executable, "-c", repo_path, revision]
-        if parent_index is not None:
-            command += ["--parent-index", str(parent_index)]
-        command += ["-json", json_path]
+        command = [self.executable, "-c", repo_path, revision, "-json", json_path]
 
         try:
             log.debug("running command: %s", " ".join(command))

@@ -1,5 +1,5 @@
 Bootstrap: docker
-From: python:3.9-slim-bookworm
+From: python:3.12-slim-trixie
 
 %files
     refactoringSHARK /refactoringSHARK/refactoringSHARK
@@ -9,10 +9,8 @@ From: python:3.9-slim-bookworm
     refactoringminer /opt/refactoringminer
 
 %post
-    echo "deb http://deb.debian.org/debian bookworm-backports main" > /etc/apt/sources.list.d/backports.list
     apt-get update && apt-get install -y --no-install-recommends \
         git \
-        && apt-get install -y --no-install-recommends -t bookworm-backports \
         openjdk-21-jre-headless \
         && rm -rf /var/lib/apt/lists/*
 
@@ -20,4 +18,5 @@ From: python:3.9-slim-bookworm
     pip3 install --no-cache-dir /refactoringSHARK
 
 %environment
+    export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
     export REFACTORMINER_HOME=/opt/refactoringminer
