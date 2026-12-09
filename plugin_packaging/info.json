@@ -17,9 +17,9 @@
     "slurm": {
         "queue": "general",
         "cores_per_job": 2,
-        "time_limit": "24:00:00",
+        "time_limit": "06:00:00",
         "mem": "16G",
-        "batch_size": 500
+        "batch_size": 200
     },
     "requires": [
         {

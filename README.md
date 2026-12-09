@@ -58,4 +58,4 @@ cd refactoringSHARK_fork/plugin_packaging && ./build_plugin.sh
 
 * `install.sh` builds `refactoringSHARK.sif` from `refactoringSHARK.def` using Apptainer, storing state and cache under `/shared/$USER` and `/local/$USER`.
 * `execute.sh` stages the repository into `/dev/shm` and runs `apptainer exec --no-home` on `refactoringSHARK.sif`. Set `PYCOSHARK_DEV=/path/to/pycoSHARK` to bind-mount a local `pycoSHARK` checkout for debugging.
-* `plugin_packaging/info.json` configures SLURM defaults (`queue: "general"`, `cores_per_job: 2`, `time_limit: "24:00:00"`, `mem: "16G"`, `batch_size: 500`) so `serverSHARK` chunks revisions into batched SLURM jobs.
+* `plugin_packaging/info.json` configures SLURM defaults (`queue: "general"`, `cores_per_job: 2`, `time_limit: "06:00:00"`, `mem: "16G"`, `batch_size: 200`) so `serverSHARK` chunks revisions into batched SLURM jobs.
