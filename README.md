@@ -8,7 +8,7 @@ RefactoringMiner parses, including JavaScript and TypeScript.
 
 - Python 3
 - `pycoSHARK` (`mongoengine`, `pymongo`)
-- Java 21+ and an extracted RefactoringMiner distribution (built with `./gradlew distZip`), pointed to by `REFACTORMINER_HOME` or `--refactoringminer-home`
+- Java 21+ and an extracted RefactoringMiner distribution (official releases starting with 3.2.0 or built with `./gradlew distZip`), pointed to by `REFACTORMINER_HOME` or `--refactoringminer-home`
 
 ## Usage
 
@@ -35,3 +35,27 @@ RefactoringMiner integration test.
 ```
 REFACTORMINER_HOME=/opt/refactoringminer python3 -m unittest discover -v
 ```
+
+## Container & SLURM Packaging
+
+### Standalone Container
+
+`Containerfile` builds a standalone runtime image on `python:3.9-slim-bookworm` with Java 21 JRE, `git`, and the patched `RefactoringMiner` distribution built from `tools/RefactoringMiner_fork`:
+
+```bash
+podman build -f refactoringSHARK_fork/Containerfile -t refactoringshark:local .
+```
+
+To test against a specific `pycoSHARK` branch or fork without editing `setup.py`, pass `--build-arg PYCOSHARK_SPEC="git+https://github.com/<user>/pycoSHARK.git@<ref>"`.
+
+### serverSHARK / Apptainer Plugin
+
+To package `refactoringSHARK` for `serverSHARK` on SLURM:
+
+```bash
+cd refactoringSHARK_fork/plugin_packaging && ./build_plugin.sh
+```
+
+* `install.sh` builds `refactoringSHARK.sif` from `refactoringSHARK.def` using Apptainer, storing state and cache under `/shared/$USER` and `/local/$USER`.
+* `execute.sh` stages the repository into `/dev/shm` and runs `apptainer exec --no-home` on `refactoringSHARK.sif`. Set `PYCOSHARK_DEV=/path/to/pycoSHARK` to bind-mount a local `pycoSHARK` checkout for debugging.
+* `plugin_packaging/info.json` configures SLURM defaults (`queue: "general"`, `cores_per_job: 2`, `time_limit: "24:00:00"`, `mem: "16G"`, `batch_size: 500`) so `serverSHARK` chunks revisions into batched SLURM jobs.

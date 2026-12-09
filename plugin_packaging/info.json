@@ -14,6 +14,13 @@
         }
     ],
     "description": "Plugin to get refactorings with RefactoringMiner on revision level.",
+    "slurm": {
+        "queue": "general",
+        "cores_per_job": 2,
+        "time_limit": "24:00:00",
+        "mem": "16G",
+        "batch_size": 500
+    },
     "requires": [
         {
             "name": "vcsSHARK",
@@ -48,7 +55,7 @@
             "required": true,
             "position": 3,
             "type": "execute",
-            "description": "revision hash that is processed"
+            "description": "revision hash or path to a file with one revision hash per line"
         },
         {
             "name": "repository_url",

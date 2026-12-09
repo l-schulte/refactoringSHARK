@@ -1,26 +1,66 @@
-#!/bin/sh
-PLUGIN_PATH=$1
+#!/usr/bin/env bash
+set -euo pipefail
 
-COMMAND="python3 ${PLUGIN_PATH}/smartshark_plugin.py --path ${2} --revision ${3} --url ${4} --project-name ${5} --db-hostname ${6} --db-port ${7} --db-database ${8}"
+PLUGIN_PATH="${1:?plugin_path is required}"
+REPOSITORY_PATH="${2:?repository_path is required}"
+REVISION="${3:?revision is required}"
+REPOSITORY_URL="${4:?repository_url is required}"
+PROJECT_NAME="${5:?project_name is required}"
+DB_HOSTNAME="${6:?db_hostname is required}"
+DB_PORT="${7:?db_port is required}"
+DB_DATABASE="${8:?db_database is required}"
+DB_USER="${9:-}"
+DB_PASSWORD="${10:-}"
+DB_AUTH="${11:-}"
+SSL_ENABLED="${12:-}"
+LOG_LEVEL="${13:-}"
 
-if [ ! -z ${9+x} ] && [ ${9} != "None" ]; then
-	COMMAND="$COMMAND --db-user ${9}"
+NEW_UUID=$(cat /proc/sys/kernel/random/uuid)
+SHM_REPO="/dev/shm/$NEW_UUID"
+cp -R "$REPOSITORY_PATH" "$SHM_REPO"
+trap 'rm -rf "$SHM_REPO"' EXIT
+
+ARGS=(
+    --path "$SHM_REPO"
+    --revision "$REVISION"
+    --url "$REPOSITORY_URL"
+    --project-name "$PROJECT_NAME"
+    --db-hostname "$DB_HOSTNAME"
+    --db-port "$DB_PORT"
+    --db-database "$DB_DATABASE"
+)
+
+if [ -n "$DB_USER" ] && [ "$DB_USER" != "None" ]; then
+    ARGS+=(--db-user "$DB_USER")
+fi
+if [ -n "$DB_PASSWORD" ] && [ "$DB_PASSWORD" != "None" ]; then
+    ARGS+=(--db-password "$DB_PASSWORD")
+fi
+if [ -n "$DB_AUTH" ] && [ "$DB_AUTH" != "None" ]; then
+    ARGS+=(--db-authentication "$DB_AUTH")
+fi
+if [ -n "$SSL_ENABLED" ] && [ "$SSL_ENABLED" != "None" ]; then
+    ARGS+=(--ssl)
+fi
+if [ -n "$LOG_LEVEL" ] && [ "$LOG_LEVEL" != "None" ]; then
+    ARGS+=(--log-level "$LOG_LEVEL")
 fi
 
-if [ ! -z ${10+x} ] && [ ${10} != "None" ]; then
-	COMMAND="$COMMAND --db-password ${10}"
+APPTAINER_ARGS=(
+    --no-home
+    --bind "/shared/$USER:/shared/$USER"
+    --bind "/dev/shm:/dev/shm"
+)
+
+if [ -n "${PYCOSHARK_DEV:-}" ]; then
+    if [ ! -d "$PYCOSHARK_DEV" ]; then
+        echo "ERROR: PYCOSHARK_DEV directory does not exist: $PYCOSHARK_DEV" >&2
+        exit 1
+    fi
+    APPTAINER_ARGS+=(--bind "$PYCOSHARK_DEV:/pycoSHARK:ro" --env PYTHONPATH=/pycoSHARK)
 fi
 
-if [ ! -z ${11+x} ] && [ ${11} != "None" ]; then
-	COMMAND="$COMMAND --db-authentication ${11}"
-fi
-
-if [ ! -z ${12+x} ] && [ ${12} != "None" ]; then
-	COMMAND="$COMMAND --ssl"
-fi
-
-if [ ! -z ${13+x} ] && [ ${13} != "None" ]; then
-	COMMAND="$COMMAND --log-level ${13}"
-fi
-
-$COMMAND
+apptainer exec \
+    "${APPTAINER_ARGS[@]}" \
+    "$PLUGIN_PATH/refactoringSHARK.sif" \
+    python3 /refactoringSHARK/smartshark_plugin.py "${ARGS[@]}"

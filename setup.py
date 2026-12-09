@@ -16,6 +16,7 @@ setup(
     install_requires=[
         "mongoengine",
         "pymongo",
+        "pycoshark @ git+https://github.com/smartshark/pycoSHARK.git@2.0.2",
     ],
     url="https://github.com/l-schulte/refactoringSHARK",
     packages=find_packages(),
