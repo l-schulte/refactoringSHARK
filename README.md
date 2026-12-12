@@ -1,61 +1,43 @@
 # refactoringSHARK
 
-Python plugin for [SmartSHARK](https://github.com/smartshark) that collects refactorings detected by
-[RefactoringMiner](https://github.com/tsantalis/RefactoringMiner) at a revision. It supports the languages
-RefactoringMiner parses, including JavaScript and TypeScript.
+Collect refactorings for smartSHARK with [RefactoringMiner](https://github.com/tsantalis/RefactoringMiner).
+
+refactoringSHARK runs RefactoringMiner on each revision of a repository and stores the detected refactorings in the `refactoring` collection, linked to the commit and to the hunks they touch. It supports all languages RefactoringMiner parses, including JavaScript and TypeScript.
 
 ## Requirements
+- Python 3 with the dependencies from `setup.py` (including pycoSHARK)
+- Java 21+ and an extracted RefactoringMiner distribution (a release, or built with `./gradlew distZip`), pointed to by `REFACTORMINER_HOME` or `--refactoringminer-home`
 
-- Python 3
-- `pycoSHARK` (`mongoengine`, `pymongo`)
-- Java 21+ and an extracted RefactoringMiner distribution (official releases starting with 3.2.0 or built with `./gradlew distZip`), pointed to by `REFACTORMINER_HOME` or `--refactoringminer-home`
-
-## Usage
-
-```
-REFACTORMINER_HOME=/opt/refactoringminer python3 smartshark_plugin.py \
-    --path <repository> --revision <sha> --url <repository-url> --project-name <project> \
-    --db-hostname localhost --db-port 27017 --db-database smartshark --log-level DEBUG
-```
-
-## Notes
-
-When a file is renamed, refactoringSHARK also registers the file's old path for hunk matching, but only for file
-actions with mode `R`. Copy operations (mode `C`) are deliberately excluded, because a copy's hunks describe the new
-file and matching the unchanged source path against them would attribute wrong lines to the refactoring.
-
-A refactoring location whose file path is not among the commit's changed files raises an error instead of being
-skipped silently; legitimate exceptions can be added to `MISSING_PATH_ALLOWLIST` in `refactoringSHARK/mapping.py`.
-
-## Tests
-
-The tests use `mongomock` and the persistent seeded repository `repos/refactoringSHARK_test_repo` for the
-RefactoringMiner integration test.
-
-```
-REFACTORMINER_HOME=/opt/refactoringminer python3 -m unittest discover -v
-```
-
-## Container & SLURM Packaging
-
-### Standalone Container
-
-`Containerfile` builds a standalone runtime image on `python:3.9-slim-bookworm` with Java 21 JRE, `git`, and the patched `RefactoringMiner` distribution built from `tools/RefactoringMiner_fork`:
-
+## Install
 ```bash
-podman build -f refactoringSHARK_fork/Containerfile -t refactoringshark:local .
+python -m venv .
+source bin/activate
+pip install .
 ```
 
-To test against a specific `pycoSHARK` branch or fork without editing `setup.py`, pass `--build-arg PYCOSHARK_SPEC="git+https://github.com/<user>/pycoSHARK.git@<ref>"`.
-
-### serverSHARK / Apptainer Plugin
-
-To package `refactoringSHARK` for `serverSHARK` on SLURM:
-
+## Run tests
+The tests use `mongomock`. The RefactoringMiner integration test also needs `REFACTORMINER_HOME` and the test repository `repos/refactoringSHARK_test_repo` next to this checkout; it is skipped otherwise.
 ```bash
-cd refactoringSHARK_fork/plugin_packaging && ./build_plugin.sh
+REFACTORMINER_HOME=/opt/refactoringminer python -m unittest discover -v
 ```
 
-* `install.sh` builds `refactoringSHARK.sif` from `refactoringSHARK.def` using Apptainer, storing state and cache under `/shared/$USER` and `/local/$USER`.
-* `execute.sh` stages the repository into `/dev/shm` and runs `apptainer exec --no-home` on `refactoringSHARK.sif`. Set `PYCOSHARK_DEV=/path/to/pycoSHARK` to bind-mount a local `pycoSHARK` checkout for debugging.
-* `plugin_packaging/info.json` configures SLURM defaults (`queue: "general"`, `cores_per_job: 2`, `time_limit: "06:00:00"`, `mem: "16G"`, `batch_size: 200`) so `serverSHARK` chunks revisions into batched SLURM jobs.
+## Build smartSHARK plugin bundle for serverSHARK
+`build_plugin.sh` bundles the plugin with a RefactoringMiner distribution and records the RefactoringMiner commit it was built from in `refactoringminer/VERSION`.
+```bash
+cd plugin_packaging
+./build_plugin.sh
+```
+
+On the cluster, `install.sh` builds the Apptainer image `refactoringSHARK.sif` from `refactoringSHARK.def`, and `execute.sh` runs a batch of revisions on a copy of the repository's `.git` in `/dev/shm`. The SLURM defaults (queue, cores, time limit, memory, batch size) are in `plugin_packaging/info.json`. The RefactoringMiner heap is set to 60 % of the job memory (`JAVA_OPTS=-XX:MaxRAMPercentage=60`).
+
+A standalone image can be built with the `Containerfile`.
+
+## Execution for smartSHARK
+refactoringSHARK needs a checked out repository whose commits were already collected by vcsSHARK.
+```bash
+REFACTORMINER_HOME=/opt/refactoringminer python smartshark_plugin.py -U $DBUSER -P $DBPASS -H $DBHOST -p $DBPORT -DB $DBNAME -a $AUTHENTICATION_DB --path $PATH_TO_REPOSITORY -u $REPOSITORY_GIT_URI -pn $PROJECT_NAME -r $REVISION
+```
+
+`-r` takes a revision hash or a file with one hash per line; without it, all commits of the repository are processed. `--timeout` sets an optional timeout in seconds per commit.
+
+Before storing, refactoringSHARK deletes the refactorings it stored earlier for the same commit, so re-runs do not create duplicates. A refactoring location whose file is not among the commit's changed files raises an error instead of being skipped; known exceptions can be added to `MISSING_PATH_ALLOWLIST` in `refactoringSHARK/mapping.py`. Renamed files (mode `R`) are matched under their old path as well; copies (mode `C`) are not, because their hunks describe the new file.
