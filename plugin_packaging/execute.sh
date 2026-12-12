@@ -17,8 +17,11 @@ LOG_LEVEL="${13:-}"
 
 NEW_UUID=$(cat /proc/sys/kernel/random/uuid)
 SHM_REPO="/dev/shm/$NEW_UUID"
-cp -R "$REPOSITORY_PATH" "$SHM_REPO"
+# Set before copying, so a job cancelled during the copy does not leave a partial copy in /dev/shm.
 trap 'rm -rf "$SHM_REPO"' EXIT
+# RefactoringMiner reads commits from .git only; copying the checked-out files can take very long.
+mkdir -p "$SHM_REPO"
+cp -R "$REPOSITORY_PATH/.git" "$SHM_REPO/.git"
 
 ARGS=(
     --path "$SHM_REPO"
