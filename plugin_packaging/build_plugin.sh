@@ -17,6 +17,19 @@ cp ../setup.py /tmp/refactoringSHARK/
 cp ../requirements.txt /tmp/refactoringSHARK/
 cp ../refactoringSHARK.def /tmp/refactoringSHARK/
 cp -R "$RM_DIST" /tmp/refactoringSHARK/refactoringminer
+
+# Record the RefactoringMiner commit the distribution was built from, so results can be traced to it.
+RM_REPO="${REFACTORMINER_REPO:-../../tools/RefactoringMiner_fork}"
+if [ -n "$(git -C "$RM_REPO" status --porcelain)" ]; then
+    echo "ERROR: $RM_REPO has uncommitted changes; the distribution cannot be traced to a commit" >&2
+    exit 1
+fi
+{
+    echo "commit=$(git -C "$RM_REPO" rev-parse HEAD)"
+    echo "branch=$(git -C "$RM_REPO" rev-parse --abbrev-ref HEAD)"
+    echo "built=$(date -u -r "$RM_DIST/lib" +%Y-%m-%dT%H:%M:%SZ)"
+} > /tmp/refactoringSHARK/refactoringminer/VERSION
+cat /tmp/refactoringSHARK/refactoringminer/VERSION
 cp * /tmp/refactoringSHARK/
 cd /tmp/refactoringSHARK/
 
