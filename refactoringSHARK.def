@@ -20,3 +20,5 @@ From: python:3.12-slim-trixie
 %environment
     export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
     export REFACTORMINER_HOME=/opt/refactoringminer
+    # Without this the JVM caps the RefactoringMiner heap at 25% of the SLURM memory limit.
+    export JAVA_OPTS="-XX:MaxRAMPercentage=60"

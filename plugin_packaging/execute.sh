@@ -53,6 +53,8 @@ APPTAINER_ARGS=(
     --no-home
     --bind "/shared/$USER:/shared/$USER"
     --bind "/dev/shm:/dev/shm"
+    # Without this the JVM caps the RefactoringMiner heap at 25% of the SLURM memory limit.
+    --env "JAVA_OPTS=-XX:MaxRAMPercentage=60"
 )
 
 if [ -n "${PYCOSHARK_DEV:-}" ]; then
