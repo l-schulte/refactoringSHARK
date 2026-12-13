@@ -19,3 +19,10 @@ Decision (2026-12-13): keep the `hunks` format; it is read by inducingSHARK and 
 - [x] such commits can be excluded explicitly with `skip_revisions` / `--skip-revisions`; skipped commits are logged and counted
 - [ ] find which refactoring is that large and what makes up its size (unconfirmed: one entry per location and overlapping hunk; the two `syntax-parser.js` files have ~2,200–2,400 hunks each)
 - [ ] revisit the storage format only if commits inside a study period hit the limit; `7d56aa4a` (2026-11-18) is after the cutoff of the current study (2026-01-01)
+
+## Missing index on `refactoring.commit_id`
+
+Found in the re-run of 2026-12-13: the `refactoring` collection has only the `_id` index, so `clear_refactorings` (delete by `commit_id` and `detection_tool`, once per commit) scans the whole collection (1.2 million documents). With ~625 jobs at once, 464 such deletes ran in parallel, all MongoDB write tickets were taken and batches took ~32 instead of ~11 minutes (CPU time per batch unchanged). Created by hand at 17:29 CET on shadowfax: `db.refactoring.createIndex({commit_id: 1, detection_tool: 1})` (16 s); the write queue was gone right after.
+
+To do:
+- [ ] create the index at plugin start (idempotent `create_index` on `Refactoring._get_collection()`), so a fresh database does not hit the same slowdown; pycoSHARK's `Refactoring` model declares no indexes
