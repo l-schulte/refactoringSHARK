@@ -55,6 +55,32 @@ class MappingTest(unittest.TestCase):
 
         self.assertEqual(hunks, [])
 
+    def test_resolve_hunks_ignores_hunk_before_location(self):
+        containers = {"src/a.ts": {"hunks": [_hunk(10, 2, 10, 2)]}}
+        refactoring = {
+            "type": "Rename Method",
+            "description": "Rename Method a renamed to b",
+            "leftSideLocations": [_location("src/a.ts", 500, 540)],
+            "rightSideLocations": [_location("src/a.ts", 500, 540)],
+        }
+
+        hunks = mapping._resolve_hunks(refactoring, containers)
+
+        self.assertEqual(hunks, [])
+
+    def test_resolve_hunks_matches_hunk_ending_inside_location(self):
+        containers = {"src/a.ts": {"hunks": [_hunk(5, 10, 5, 10)]}}
+        refactoring = {
+            "type": "Rename Method",
+            "description": "Rename Method a renamed to b",
+            "leftSideLocations": [_location("src/a.ts", 11, 20)],
+            "rightSideLocations": [],
+        }
+
+        hunks = mapping._resolve_hunks(refactoring, containers)
+
+        self.assertEqual(len(hunks), 1)
+
     def test_resolve_hunks_raises_for_unknown_file(self):
         refactoring = {
             "type": "Rename Method",

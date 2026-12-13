@@ -32,7 +32,7 @@ def _overlaps(location_start, location_end, hunk_start, hunk_end):
         (location_start <= hunk_start and hunk_end <= location_end)
         or (location_start <= hunk_start <= location_end <= hunk_end)
         or (hunk_start <= location_start and location_end <= hunk_end)
-        or (hunk_start <= location_start and hunk_end <= location_end)
+        or (hunk_start <= location_start <= hunk_end <= location_end)
     )
 
 

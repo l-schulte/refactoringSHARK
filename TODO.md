@@ -14,11 +14,10 @@ pymongo.errors.DocumentTooLarge: BSON document too large (37249450 bytes) - the 
 - One `Refactoring` document is 37 MB, over MongoDB's 16 MB limit. Likely cause (not yet confirmed): the `hunks` list built in `mapping._resolve_hunks` becomes huge when a refactoring's locations touch many hunks of very large files.
 - The exception aborts the whole batch; the commits after it are only processed by a re-run.
 
-Decision (2026-12-13): keep the `hunks` format; it is read by inducingSHARK and visualSHARK (`refactoring_lines()`), so storing it differently would mean changing them and pycoSHARK too. Instead:
+Decision (2026-12-13): keep the `hunks` format; it is read by inducingSHARK and visualSHARK (`refactoring_lines()`), so storing it differently would mean changing them and pycoSHARK too. The size check and `skip_revisions` stay as safeguards:
 - [x] a document over the server's limit fails the commit with a `MappingError` naming the commit, the refactoring and its size, before the commit's earlier results are cleared (`database.check_document_sizes`)
 - [x] such commits can be excluded explicitly with `skip_revisions` / `--skip-revisions`; skipped commits are logged and counted
-- [ ] find which refactoring is that large and what makes up its size (unconfirmed: one entry per location and overlapping hunk; the two `syntax-parser.js` files have ~2,200–2,400 hunks each)
-- [ ] revisit the storage format only if commits inside a study period hit the limit; `7d56aa4a` (2026-11-18) is after the cutoff of the current study (2026-01-01)
+- [x] cause found (2026-12-13): a bug in `mapping._overlaps`, not the storage format. Its fourth case lacked `location_start <= hunk_end`, so every hunk ending before a location counted as overlapping it, and each location was linked to all hunks above it in its file. At `7d56aa4a` this gave one Extract Method 339,637 entries (37.25 MB); with the fix all 1,692 refactorings of the commit take 2.9 MB instead of 478.8 MB, the largest 0.21 MB. The `hunks` of all refactorings stored before the fix are wrong (trial runs 2 and 3; their database is a trial database). Fixed with a regression test.
 
 ## Missing index on `refactoring.commit_id`
 
