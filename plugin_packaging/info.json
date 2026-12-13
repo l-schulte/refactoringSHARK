@@ -1,7 +1,7 @@
 {
     "name": "refactoringSHARK",
     "author": "Lukas Schulte",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "plugin_type": "rev",
     "linux_libraries": [
         "git",
@@ -17,7 +17,7 @@
     "slurm": {
         "queue": "general",
         "cores_per_job": 2,
-        "time_limit": "06:00:00",
+        "time_limit": "03:00:00",
         "mem": "16G",
         "batch_size": 200
     },
