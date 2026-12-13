@@ -126,6 +126,13 @@
             "position": 13,
             "type": "execute",
             "description": "debug choices (INFO, DEBUG, WARNING, ERROR)"
+        },
+        {
+            "name": "skip_revisions",
+            "required": false,
+            "position": 14,
+            "type": "execute",
+            "description": "comma-separated full commit hashes to skip, e.g. commits whose refactorings exceed MongoDB's document size limit; earlier results of skipped commits are deleted"
         }
     ]
 }

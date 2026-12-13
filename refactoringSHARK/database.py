@@ -2,7 +2,11 @@
 
 import logging
 
+import bson
+from bson import ObjectId
 from pycoshark.mongomodels import Project, VCSSystem, Commit, FileAction, File, Hunk, Refactoring
+
+from refactoringSHARK.mapping import MappingError
 
 log = logging.getLogger("refactoringSHARK.database")
 
@@ -58,6 +62,28 @@ def clear_refactorings(commit, detection_tool):
     """Delete all refactorings of the given tool for the commit, so re-runs stay idempotent."""
     deleted = Refactoring.objects(commit_id=commit.id, detection_tool=detection_tool).delete()
     log.debug("deleted %s existing refactorings for commit %s", deleted, commit.revision_hash)
+
+
+def max_document_size():
+    """Return the largest BSON document the connected server accepts."""
+    return Refactoring._get_db().command("hello")["maxBsonObjectSize"]
+
+
+def check_document_sizes(commit, refactorings, limit):
+    """Raise before anything is stored if a refactoring document exceeds the server's size limit.
+
+    Called before the commit's old refactorings are cleared, so a failing commit keeps its earlier results.
+    """
+    for refactoring in refactorings:
+        document = refactoring.to_mongo()
+        document.setdefault("_id", ObjectId())
+        size = len(bson.encode(document))
+        if size > limit:
+            raise MappingError(
+                "refactoring '%s' at commit %s is %d bytes with %d hunk entries, over the server's document limit of "
+                "%d bytes (%s); add the commit to skip_revisions to exclude it explicitly"
+                % (refactoring.type, commit.revision_hash, size, len(refactoring.hunks), limit, refactoring.description[:200])
+            )
 
 
 def store_refactorings(refactorings):

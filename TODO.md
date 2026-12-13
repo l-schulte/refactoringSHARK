@@ -14,7 +14,8 @@ pymongo.errors.DocumentTooLarge: BSON document too large (37249450 bytes) - the 
 - One `Refactoring` document is 37 MB, over MongoDB's 16 MB limit. Likely cause (not yet confirmed): the `hunks` list built in `mapping._resolve_hunks` becomes huge when a refactoring's locations touch many hunks of very large files.
 - The exception aborts the whole batch; the commits after it are only processed by a re-run.
 
-To do:
-- [ ] find which refactoring is that large and what makes up its size (hunks, ce_state, description)
-- [ ] decide how to store it within the limit (e.g. de-duplicate or reference hunks differently, or split the document), without dropping data silently
-- [ ] if a document can still exceed the limit, fail loudly for that commit with a clear message instead of a bare pymongo error
+Decision (2026-12-13): keep the `hunks` format; it is read by inducingSHARK and visualSHARK (`refactoring_lines()`), so storing it differently would mean changing them and pycoSHARK too. Instead:
+- [x] a document over the server's limit fails the commit with a `MappingError` naming the commit, the refactoring and its size, before the commit's earlier results are cleared (`database.check_document_sizes`)
+- [x] such commits can be excluded explicitly with `skip_revisions` / `--skip-revisions`; skipped commits are logged and counted
+- [ ] find which refactoring is that large and what makes up its size (unconfirmed: one entry per location and overlapping hunk; the two `syntax-parser.js` files have ~2,200–2,400 hunks each)
+- [ ] revisit the storage format only if commits inside a study period hit the limit; `7d56aa4a` (2026-11-18) is after the cutoff of the current study (2026-01-01)

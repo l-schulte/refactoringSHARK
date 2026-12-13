@@ -14,6 +14,7 @@ DB_PASSWORD="${10:-}"
 DB_AUTH="${11:-}"
 SSL_ENABLED="${12:-}"
 LOG_LEVEL="${13:-}"
+SKIP_REVISIONS="${14:-}"
 
 NEW_UUID=$(cat /proc/sys/kernel/random/uuid)
 SHM_REPO="/dev/shm/$NEW_UUID"
@@ -47,6 +48,9 @@ if [ -n "$SSL_ENABLED" ] && [ "$SSL_ENABLED" != "None" ]; then
 fi
 if [ -n "$LOG_LEVEL" ] && [ "$LOG_LEVEL" != "None" ]; then
     ARGS+=(--log-level "$LOG_LEVEL")
+fi
+if [ -n "$SKIP_REVISIONS" ] && [ "$SKIP_REVISIONS" != "None" ]; then
+    ARGS+=(--skip-revisions "$SKIP_REVISIONS")
 fi
 
 APPTAINER_ARGS=(

@@ -36,6 +36,7 @@ def process_commit(commit, cfg):
 
     containers = database.get_hunk_containers(commit)
     refactorings = [mapping.build_refactoring(commit, refactoring, containers) for refactoring in detected]
+    database.check_document_sizes(commit, refactorings, cfg.max_document_size)
 
     database.clear_refactorings(commit, mapping.DETECTION_TOOL)
     database.store_refactorings(refactorings)
@@ -66,6 +67,15 @@ def main(args):
     vcs_system = database.get_vcs_system(project, cfg.url)
     log.debug("vcs system '%s' has id %s", vcs_system.url, vcs_system.id)
 
+    cfg.max_document_size = database.max_document_size()
+    log.debug("server accepts documents up to %d bytes", cfg.max_document_size)
+
+    # Fails for a hash that is not a commit of this repository, so a typo cannot silently skip nothing.
+    for rev in sorted(cfg.skip_revisions):
+        database.get_commit(vcs_system, rev)
+    if cfg.skip_revisions:
+        log.info("skipping %d listed commit(s) if they are in this run", len(cfg.skip_revisions))
+
     if cfg.revision:
         if os.path.isfile(cfg.revision):
             with open(cfg.revision, "r") as handle:
@@ -86,15 +96,23 @@ def main(args):
     log.info("processing %d commit(s) for project '%s'", total_commits, cfg.project_name)
 
     total_refactorings = 0
+    skipped = 0
     for idx, commit in enumerate(commits, start=1):
+        if commit.revision_hash in cfg.skip_revisions:
+            log.warning("=== [%d/%d] skipping %s (listed in --skip-revisions) ===", idx, total_commits, commit.revision_hash)
+            # Results of an earlier run would otherwise stay mixed in with this run's.
+            database.clear_refactorings(commit, mapping.DETECTION_TOOL)
+            skipped += 1
+            continue
         log.info("=== [%d/%d] analyzing %s ===", idx, total_commits, commit.revision_hash)
         total_refactorings += process_commit(commit, cfg)
 
     end = timeit.default_timer() - start
     log.info(
-        "finished data extraction in %.2fs: %d processed, %d refactorings stored",
+        "finished data extraction in %.2fs: %d processed, %d skipped, %d refactorings stored",
         end,
-        total_commits,
+        total_commits - skipped,
+        skipped,
         total_refactorings,
     )
 
@@ -120,6 +138,12 @@ if __name__ == "__main__":
         "--timeout",
         help="Optional timeout in seconds for RefactoringMiner per commit (default: no timeout).",
         type=int,
+        default=None,
+    )
+    parser.add_argument(
+        "--skip-revisions",
+        help="Comma-separated full commit hashes to skip, e.g. commits whose refactorings exceed MongoDB's document "
+        "size limit. Earlier results of a skipped commit are deleted.",
         default=None,
     )
     parser.add_argument(

@@ -40,4 +40,6 @@ REFACTORMINER_HOME=/opt/refactoringminer python smartshark_plugin.py -U $DBUSER 
 
 `-r` takes a revision hash or a file with one hash per line; without it, all commits of the repository are processed. `--timeout` sets an optional timeout in seconds per commit.
 
+`--skip-revisions` (serverSHARK argument `skip_revisions`) takes comma-separated full commit hashes that are not analyzed. Each hash must be a commit of the repository, otherwise the run fails. A skipped commit is logged as a warning and counted in the final `finished data extraction` line, and refactorings stored for it by an earlier run are deleted. Use it for commits that cannot be stored: a refactoring document larger than MongoDB's document limit (16 MB) makes the commit fail with an error naming the commit, the refactoring and its size, before the commit's earlier results are touched.
+
 Before storing, refactoringSHARK deletes the refactorings it stored earlier for the same commit, so re-runs do not create duplicates. A refactoring location whose file is not among the commit's changed files raises an error instead of being skipped; known exceptions can be added to `MISSING_PATH_ALLOWLIST` in `refactoringSHARK/mapping.py`. Renamed files (mode `R`) are matched under their old path as well; copies (mode `C`) are not, because their hunks describe the new file.

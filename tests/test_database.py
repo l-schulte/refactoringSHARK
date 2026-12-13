@@ -84,6 +84,17 @@ class DatabaseTest(unittest.TestCase):
         self.assertEqual(len(stored), 1)
         self.assertEqual(len(stored[0].hunks), 2)
 
+    def test_document_over_size_limit_raises_before_clearing(self):
+        containers = database.get_hunk_containers(self.commit)
+        database.store_refactorings([mapping.build_refactoring(self.commit, REFACTORING, containers)])
+        refactoring = mapping.build_refactoring(self.commit, REFACTORING, containers)
+
+        with self.assertRaisesRegex(mapping.MappingError, "abc123.*skip_revisions"):
+            database.check_document_sizes(self.commit, [refactoring], limit=100)
+
+        database.check_document_sizes(self.commit, [refactoring], limit=16 * 1024 * 1024)
+        self.assertEqual(Refactoring.objects(commit_id=self.commit.id).count(), 1)
+
     def test_location_without_matching_file_raises(self):
         containers = database.get_hunk_containers(self.commit)
         refactoring = dict(REFACTORING)

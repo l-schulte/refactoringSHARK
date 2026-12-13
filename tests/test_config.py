@@ -51,3 +51,16 @@ class ConfigTest(unittest.TestCase):
         with patch.dict(os.environ, {"REFACTORMINER_HOME": "/opt/env"}):
             cfg = Config(self._create_args(refactoringminer_home="/opt/arg"))
             self.assertEqual(cfg.refactoringminer_home, "/opt/arg")
+
+    def test_skip_revisions_default_empty(self):
+        cfg = Config(self._create_args())
+        self.assertEqual(cfg.skip_revisions, set())
+
+    def test_skip_revisions_parsed(self):
+        a, b = "a" * 40, "0123456789abcdef0123456789abcdef01234567"
+        cfg = Config(self._create_args(skip_revisions="%s, %s" % (a, b)))
+        self.assertEqual(cfg.skip_revisions, {a, b})
+
+    def test_skip_revisions_rejects_short_hash(self):
+        with self.assertRaises(ValueError):
+            Config(self._create_args(skip_revisions="7d56aa4a"))
