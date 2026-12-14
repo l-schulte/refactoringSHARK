@@ -64,6 +64,15 @@ def clear_refactorings(commit, detection_tool):
     log.debug("deleted %s existing refactorings for commit %s", deleted, commit.revision_hash)
 
 
+def ensure_refactoring_index():
+    """Create the index ``clear_refactorings`` deletes by, if it does not exist yet.
+
+    pycoSHARK's ``Refactoring`` model declares no indexes, so without it every delete scans the whole collection.
+    """
+    name = Refactoring._get_collection().create_index([("commit_id", 1), ("detection_tool", 1)])
+    log.debug("refactoring index '%s' is in place", name)
+
+
 def max_document_size():
     """Return the largest BSON document the connected server accepts."""
     return Refactoring._get_db().command("hello")["maxBsonObjectSize"]

@@ -10,7 +10,7 @@ if not sys.version_info[0] == 3:
 
 setup(
     name="refactoringSHARK",
-    version="1.0.1",
+    version="1.0.0",
     author="Lukas Schulte",
     description="Collect refactorings with RefactoringMiner",
     install_requires=[
@@ -18,7 +18,7 @@ setup(
         "pymongo",
         "pycoshark @ git+https://github.com/smartshark/pycoSHARK.git@2.0.2",
     ],
-    url="https://github.com/l-schulte/refactoringSHARK",
+    url="https://github.com/smartshark/refactoringSHARK",
     packages=find_packages(),
     test_suite="tests",
     zip_safe=False,

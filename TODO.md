@@ -24,4 +24,4 @@ Decision (2026-12-13): keep the `hunks` format; it is read by inducingSHARK and 
 Found in the re-run of 2026-12-13: the `refactoring` collection has only the `_id` index, so `clear_refactorings` (delete by `commit_id` and `detection_tool`, once per commit) scans the whole collection (1.2 million documents). With ~625 jobs at once, 464 such deletes ran in parallel, all MongoDB write tickets were taken and batches took ~32 instead of ~11 minutes (CPU time per batch unchanged). Created by hand at 17:29 CET on shadowfax: `db.refactoring.createIndex({commit_id: 1, detection_tool: 1})` (16 s); the write queue was gone right after.
 
 To do:
-- [ ] create the index at plugin start (idempotent `create_index` on `Refactoring._get_collection()`), so a fresh database does not hit the same slowdown; pycoSHARK's `Refactoring` model declares no indexes
+- [x] create the index at plugin start (`database.ensure_refactoring_index`, idempotent `create_index` on `Refactoring._get_collection()`), so a fresh database does not hit the same slowdown; pycoSHARK's `Refactoring` model declares no indexes
