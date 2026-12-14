@@ -22,13 +22,13 @@ REFACTORMINER_HOME=/opt/refactoringminer python -m unittest discover -v
 ```
 
 ## Build smartSHARK plugin bundle for serverSHARK
-`build_plugin.sh` bundles the plugin with a RefactoringMiner distribution and records the RefactoringMiner commit it was built from in `refactoringminer/VERSION`.
+`build_plugin.sh` bundles the plugin with our patched `swc4j-2.3.0.jar` (fixes in the swc ECMAScript parser; default path `../tools/RefactoringMiner_fork/libs/`, override with `SWC4J_JAR`), its licenses and a notice of the modification with links to the patched sources (`third_party/swc4j/`), and records the RefactoringMiner release and the jar's SHA-256 in `refactoringminer/VERSION`. RefactoringMiner itself is not bundled: `refactoringSHARK.def` downloads the release set in `RM_VERSION`, checks it against `RM_SHA256`, and replaces its swc4j jars with the patched one.
 ```bash
 cd plugin_packaging
 ./build_plugin.sh
 ```
 
-On the cluster, `install.sh` builds the Apptainer image `refactoringSHARK.sif` from `refactoringSHARK.def`, and `execute.sh` runs a batch of revisions on a copy of the repository's `.git` in `/dev/shm`. The SLURM defaults (queue, cores, time limit, memory, batch size) are in `plugin_packaging/info.json`. The RefactoringMiner heap is set to 60 % of the job memory (`JAVA_OPTS=-XX:MaxRAMPercentage=60`).
+On the cluster, `install.sh` builds the Apptainer image `refactoringSHARK.sif` from `refactoringSHARK.def` (this needs internet access), and `execute.sh` runs a batch of revisions on a copy of the repository's `.git` in `/dev/shm`. The SLURM defaults (queue, cores, time limit, memory, batch size) are in `plugin_packaging/info.json`. The RefactoringMiner heap is set to 60 % of the job memory (`JAVA_OPTS=-XX:MaxRAMPercentage=60`).
 
 A standalone image can be built with the `Containerfile`.
 
@@ -43,3 +43,6 @@ REFACTORMINER_HOME=/opt/refactoringminer python smartshark_plugin.py -U $DBUSER 
 `--skip-revisions` (serverSHARK argument `skip_revisions`) takes comma-separated full commit hashes that are not analyzed. Each hash must be a commit of the repository, otherwise the run fails. A skipped commit is logged as a warning and counted in the final `finished data extraction` line, and refactorings stored for it by an earlier run are deleted. Use it for commits that cannot be stored: a refactoring document larger than MongoDB's document limit (16 MB) makes the commit fail with an error naming the commit, the refactoring and its size, before the commit's earlier results are touched.
 
 Before storing, refactoringSHARK deletes the refactorings it stored earlier for the same commit, so re-runs do not create duplicates. At start it creates the index on `commit_id` and `detection_tool` in the `refactoring` collection that these deletes use, if it is missing. A refactoring location whose file is not among the commit's changed files raises an error instead of being skipped; known exceptions can be added to `MISSING_PATH_ALLOWLIST` in `refactoringSHARK/mapping.py`. Renamed files (mode `R`) are matched under their old path as well; copies (mode `C`) are not, because their hunks describe the new file.
+
+## License
+refactoringSHARK is licensed under the Apache License 2.0 (`LICENSE`). The plugin package also contains a modified build of swc4j (Apache License 2.0); see `third_party/swc4j/NOTICE`.
