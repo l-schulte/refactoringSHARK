@@ -1,0 +1,15 @@
+[
+ {
+  "type": "move_source_folder",
+  "description": "Move Source Folder  to app/test",
+  "hunks": [
+   "A 1-17: app/test/test.js @@ -1,3 +1,2 @@ parent 882a4bd2",
+   "A 1-17: app/test/test.js @@ -6,2 +5,8 @@ parent 882a4bd2"
+  ]
+ },
+ {
+  "type": "move_source_folder",
+  "description": "Move Source Folder  to app/test",
+  "hunks": []
+ }
+]

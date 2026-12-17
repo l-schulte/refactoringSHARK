@@ -1,0 +1,118 @@
+{
+ "description": "Code moved from a deleted file to an added file",
+ "url": "https://github.com/gatsbyjs/gatsby.git",
+ "revision": "407533fa543c50e451cd8dbeb7a612c4cea03038",
+ "parents": [
+  "cc5fb21e604d8318d6564ca3111da774f74bd61f"
+ ],
+ "file_actions": [
+  {
+   "path": "packages/gatsby/src/schema/infer/add-inferred-fields.js",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "cc5fb21e604d8318d6564ca3111da774f74bd61f",
+   "hunks": [
+    [
+     10,
+     1,
+     10,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "packages/gatsby/src/schema/infer/inference-metadata.js",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "cc5fb21e604d8318d6564ca3111da774f74bd61f",
+   "hunks": [
+    [
+     125,
+     1,
+     125,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "packages/gatsby/src/schema/infer/is-32-bit-integer.js",
+   "old_path": null,
+   "mode": "D",
+   "parent_revision_hash": "cc5fb21e604d8318d6564ca3111da774f74bd61f",
+   "hunks": [
+    [
+     1,
+     3,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "path": "packages/gatsby/src/utils/__tests__/is-32-bit-integer.ts",
+   "old_path": "packages/gatsby/src/utils/__tests__/is-32-bit-integer.js",
+   "mode": "R",
+   "parent_revision_hash": "cc5fb21e604d8318d6564ca3111da774f74bd61f",
+   "hunks": [
+    [
+     1,
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "packages/gatsby/src/utils/is-32-bit-integer.js",
+   "old_path": null,
+   "mode": "D",
+   "parent_revision_hash": "cc5fb21e604d8318d6564ca3111da774f74bd61f",
+   "hunks": [
+    [
+     1,
+     3,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "path": "packages/gatsby/src/utils/is-32-bit-integer.ts",
+   "old_path": null,
+   "mode": "A",
+   "parent_revision_hash": "cc5fb21e604d8318d6564ca3111da774f74bd61f",
+   "hunks": [
+    [
+     0,
+     0,
+     1,
+     3
+    ]
+   ]
+  }
+ ],
+ "refactorings": [
+  {
+   "type": "Move Source Folder",
+   "description": "Move Source Folder packages/gatsby/src/schema/infer to packages/gatsby/src/utils",
+   "leftSideLocations": [
+    {
+     "filePath": "packages/gatsby/src/schema/infer/is-32-bit-integer.js",
+     "startLine": 1,
+     "endLine": 3,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "packages/gatsby/src/utils/is-32-bit-integer.ts",
+     "startLine": 1,
+     "endLine": 3,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ]
+  }
+ ]
+}

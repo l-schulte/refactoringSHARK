@@ -1,0 +1,41 @@
+{
+ "description": "Pure rename: the file has no hunks, so the refactoring has no links",
+ "url": "https://github.com/apollographql/apollo-client.git",
+ "revision": "8052f24efaa3e9d19524b48839000470922c279e",
+ "parents": [
+  "c4a4228eb4123c19b15bbb5b27de154a7175a093"
+ ],
+ "file_actions": [
+  {
+   "path": "src/react/hooks/__tests__/useQuery/deferGraphQL17Alpha9.test.tsx",
+   "old_path": "src/react/hooks/__tests__/useQuery/deferGraphQL17Alpha2.test.tsx",
+   "mode": "R",
+   "parent_revision_hash": "c4a4228eb4123c19b15bbb5b27de154a7175a093",
+   "hunks": []
+  }
+ ],
+ "refactorings": [
+  {
+   "type": "Move Class",
+   "description": "Move Class deferGraphQL17Alpha2.test.__module__ moved to deferGraphQL17Alpha9.test.__module__",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/hooks/__tests__/useQuery/deferGraphQL17Alpha2.test.tsx",
+     "startLine": 1,
+     "endLine": 1138,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/hooks/__tests__/useQuery/deferGraphQL17Alpha9.test.tsx",
+     "startLine": 1,
+     "endLine": 1138,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ]
+  }
+ ]
+}

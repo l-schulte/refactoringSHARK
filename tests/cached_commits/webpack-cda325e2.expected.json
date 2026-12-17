@@ -1,0 +1,131 @@
+[
+ {
+  "type": "move_method",
+  "description": "Move Method public apply(parser) from class ConstValueParserPlugin.ConstValueParserPlugin to public apply(compiler) from class ConstExportsPlugin.ConstExportsPlugin",
+  "hunks": [
+   "D 24-93: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "D 24-93: lib/optimize/ConstExportsPlugin.js @@ -66,27 +205,1 @@ parent 665c2c0c",
+   "A 47-206: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 47-206: lib/optimize/ConstExportsPlugin.js @@ -66,27 +205,1 @@ parent 665c2c0c"
+  ]
+ },
+ {
+  "type": "rename_parameter",
+  "description": "Rename Parameter parser : Inferred to compiler : Inferred in method public apply(compiler) from class ConstExportsPlugin.ConstExportsPlugin",
+  "hunks": [
+   "D 24-24: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 47-47: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c"
+  ]
+ },
+ {
+  "type": "move_method",
+  "description": "Move Method public apply(compiler) from class InlineExportsPlugin.InlineExportsPlugin to public apply(compiler) from class ConstExportsPlugin.ConstExportsPlugin",
+  "hunks": [
+   "D 27-95: lib/optimize/InlineExportsPlugin.js @@ -1,98 +0,0 @@ parent 665c2c0c",
+   "A 47-206: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 47-206: lib/optimize/ConstExportsPlugin.js @@ -66,27 +205,1 @@ parent 665c2c0c"
+  ]
+ },
+ {
+  "type": "move_class",
+  "description": "Move Class CycleGraph.CycleGraph moved to CircularModulesPlugin.CycleGraph",
+  "hunks": []
+ },
+ {
+  "type": "move_class",
+  "description": "Move Class InlineExportsPlugin.__module__ moved to ConstExportsPlugin.__module__",
+  "hunks": [
+   "D 6-98: lib/optimize/InlineExportsPlugin.js @@ -1,98 +0,0 @@ parent 665c2c0c",
+   "A 6-210: lib/optimize/ConstExportsPlugin.js @@ -7,0 +8,5 @@ parent 665c2c0c",
+   "A 6-210: lib/optimize/ConstExportsPlugin.js @@ -10,12 +15,30 @@ parent 665c2c0c",
+   "A 6-210: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 6-210: lib/optimize/ConstExportsPlugin.js @@ -66,27 +205,1 @@ parent 665c2c0c",
+   "A 6-210: lib/optimize/ConstExportsPlugin.js @@ -96,1 +209,2 @@ parent 665c2c0c"
+  ]
+ },
+ {
+  "type": "move_source_folder",
+  "description": "Move Source Folder lib/optimize to lib",
+  "hunks": [
+   "D 19-41: lib/optimize/CircularModulesPlugin.js @@ -1,43 +0,0 @@ parent 665c2c0c",
+   "D 6-43: lib/optimize/CircularModulesPlugin.js @@ -1,43 +0,0 @@ parent 665c2c0c",
+   "A 161-180: lib/CircularModulesPlugin.js @@ -152,1 +157,26 @@ parent 665c2c0c",
+   "A 6-182: lib/CircularModulesPlugin.js @@ -8,2 +8,6 @@ parent 665c2c0c",
+   "A 6-182: lib/CircularModulesPlugin.js @@ -14,2 +18,3 @@ parent 665c2c0c",
+   "A 6-182: lib/CircularModulesPlugin.js @@ -18,2 +23,2 @@ parent 665c2c0c",
+   "A 6-182: lib/CircularModulesPlugin.js @@ -152,1 +157,26 @@ parent 665c2c0c"
+  ]
+ },
+ {
+  "type": "extract_and_move_method",
+  "description": "Extract And Move Method private handleConstValue(parser) extracted from public apply(parser) in class ConstValueParserPlugin.ConstValueParserPlugin & moved to class ConstExportsPlugin.ConstExportsPlugin.apply",
+  "hunks": [
+   "D 24-93: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "D 24-93: lib/optimize/ConstExportsPlugin.js @@ -66,27 +205,1 @@ parent 665c2c0c",
+   "D 40-40: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "D 41-41: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "D 44-44: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "D 46-46: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "D 47-47: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "D 49-54: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "D 57-64: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "D 58-63: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "D 43-65: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "D 45-48: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "D 45-45: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "D 43-55: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "D 55-65: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "D 39-66: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "D 39-66: lib/optimize/ConstExportsPlugin.js @@ -66,27 +205,1 @@ parent 665c2c0c",
+   "A 94-132: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 104-104: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 105-105: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 108-108: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 110-110: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 111-111: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 113-118: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 121-128: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 122-127: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 107-129: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 109-112: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 109-109: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 107-119: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 119-129: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 100-130: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 98-131: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 47-206: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 47-206: lib/optimize/ConstExportsPlugin.js @@ -66,27 +205,1 @@ parent 665c2c0c",
+   "A 139-139: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c"
+  ]
+ },
+ {
+  "type": "merge_class",
+  "description": "Merge Class [ConstValueParserPlugin.ConstValueParserPlugin, InlineExportsPlugin.InlineExportsPlugin] merged to ConstExportsPlugin.ConstExportsPlugin",
+  "hunks": [
+   "D 19-94: lib/optimize/ConstExportsPlugin.js @@ -10,12 +15,30 @@ parent 665c2c0c",
+   "D 19-94: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "D 19-94: lib/optimize/ConstExportsPlugin.js @@ -66,27 +205,1 @@ parent 665c2c0c",
+   "D 22-96: lib/optimize/InlineExportsPlugin.js @@ -1,98 +0,0 @@ parent 665c2c0c",
+   "A 35-207: lib/optimize/ConstExportsPlugin.js @@ -10,12 +15,30 @@ parent 665c2c0c",
+   "A 35-207: lib/optimize/ConstExportsPlugin.js @@ -24,40 +47,156 @@ parent 665c2c0c",
+   "A 35-207: lib/optimize/ConstExportsPlugin.js @@ -66,27 +205,1 @@ parent 665c2c0c"
+  ]
+ },
+ {
+  "type": "rename_variable",
+  "description": "Rename Variable InlineExportsPlugin : Inferred to ConstExportsPlugin : Inferred in method public process(options, compiler, interception) from class WebpackOptionsApply.WebpackOptionsApply",
+  "hunks": [
+   "D 641-641: lib/WebpackOptionsApply.js @@ -640,5 +641,4 @@ parent 665c2c0c",
+   "D 644-644: lib/WebpackOptionsApply.js @@ -640,5 +641,4 @@ parent 665c2c0c",
+   "A 648-648: lib/WebpackOptionsApply.js @@ -646,0 +647,7 @@ parent 665c2c0c",
+   "A 650-652: lib/WebpackOptionsApply.js @@ -646,0 +647,7 @@ parent 665c2c0c"
+  ]
+ },
+ {
+  "type": "rename_variable",
+  "description": "Rename Variable ConstValueParserPlugin : Inferred to BasicEvaluatedExpression : Inferred in module ConstExportsPlugin from class ConstExportsPlugin",
+  "hunks": [
+   "D 13-13: lib/optimize/InlineExportsPlugin.js @@ -1,98 +0,0 @@ parent 665c2c0c"
+  ]
+ }
+]

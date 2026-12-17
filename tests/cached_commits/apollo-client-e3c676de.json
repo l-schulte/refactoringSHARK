@@ -1,0 +1,1180 @@
+{
+ "description": "RefactoringMiner reports only the unchanged first line of a longer declaration, so there are no links",
+ "url": "https://github.com/apollographql/apollo-client.git",
+ "revision": "e3c676deb59d006f33d24a7211e58725a67641b8",
+ "parents": [
+  "032251f32af1ea3cf8b4aba92975353cf49c4bc9"
+ ],
+ "file_actions": [
+  {
+   "path": ".changeset/seven-onions-burn.md",
+   "old_path": null,
+   "mode": "A",
+   "parent_revision_hash": "032251f32af1ea3cf8b4aba92975353cf49c4bc9",
+   "hunks": [
+    [
+     0,
+     0,
+     1,
+     5
+    ]
+   ]
+  },
+  {
+   "path": ".prettierignore",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "032251f32af1ea3cf8b4aba92975353cf49c4bc9",
+   "hunks": [
+    [
+     58,
+     0,
+     59,
+     1
+    ],
+    [
+     63,
+     0,
+     65,
+     1
+    ]
+   ]
+  },
+  {
+   "path": ".size-limit.cjs",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "032251f32af1ea3cf8b4aba92975353cf49c4bc9",
+   "hunks": [
+    [
+     4,
+     1,
+     4,
+     1
+    ],
+    [
+     21,
+     0,
+     22,
+     2
+    ]
+   ]
+  },
+  {
+   "path": "config/bundlesize.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "032251f32af1ea3cf8b4aba92975353cf49c4bc9",
+   "hunks": [
+    [
+     6,
+     1,
+     6,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "config/jest.config.js",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "032251f32af1ea3cf8b4aba92975353cf49c4bc9",
+   "hunks": [
+    [
+     32,
+     1,
+     32,
+     2
+    ]
+   ]
+  },
+  {
+   "path": "src/__tests__/__snapshots__/exports.ts.snap",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "032251f32af1ea3cf8b4aba92975353cf49c4bc9",
+   "hunks": [
+    [
+     57,
+     0,
+     58,
+     1
+    ],
+    [
+     62,
+     0,
+     64,
+     1
+    ],
+    [
+     254,
+     0,
+     257,
+     1
+    ],
+    [
+     259,
+     0,
+     263,
+     1
+    ],
+    [
+     294,
+     0,
+     299,
+     1
+    ],
+    [
+     299,
+     0,
+     305,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "src/react/cache/QueryReference.ts",
+   "old_path": "src/react/cache/QuerySubscription.ts",
+   "mode": "R",
+   "parent_revision_hash": "032251f32af1ea3cf8b4aba92975353cf49c4bc9",
+   "hunks": [
+    [
+     23,
+     1,
+     23,
+     1
+    ],
+    [
+     28,
+     1,
+     28,
+     1
+    ],
+    [
+     31,
+     0,
+     32,
+     1
+    ],
+    [
+     48,
+     1,
+     49,
+     1
+    ],
+    [
+     86,
+     1,
+     87,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "src/react/cache/SuspenseCache.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "032251f32af1ea3cf8b4aba92975353cf49c4bc9",
+   "hunks": [
+    [
+     4,
+     1,
+     4,
+     1
+    ],
+    [
+     28,
+     1,
+     28,
+     1
+    ],
+    [
+     35,
+     1,
+     35,
+     1
+    ],
+    [
+     41,
+     6,
+     41,
+     6
+    ],
+    [
+     51,
+     1,
+     51,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "src/react/hooks/__tests__/useBackgroundQuery.test.tsx",
+   "old_path": null,
+   "mode": "A",
+   "parent_revision_hash": "032251f32af1ea3cf8b4aba92975353cf49c4bc9",
+   "hunks": [
+    [
+     0,
+     0,
+     1,
+     2212
+    ]
+   ]
+  },
+  {
+   "path": "src/react/hooks/__tests__/useSuspenseQuery.test.tsx",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "032251f32af1ea3cf8b4aba92975353cf49c4bc9",
+   "hunks": [
+    [
+     166,
+     2,
+     166,
+     2
+    ],
+    [
+     375,
+     2,
+     375,
+     2
+    ],
+    [
+     675,
+     1,
+     675,
+     1
+    ],
+    [
+     684,
+     1,
+     684,
+     1
+    ],
+    [
+     713,
+     1,
+     713,
+     1
+    ],
+    [
+     722,
+     1,
+     722,
+     1
+    ],
+    [
+     772,
+     1,
+     772,
+     1
+    ],
+    [
+     782,
+     1,
+     782,
+     1
+    ],
+    [
+     831,
+     1,
+     831,
+     1
+    ],
+    [
+     836,
+     1,
+     836,
+     1
+    ],
+    [
+     892,
+     1,
+     892,
+     1
+    ],
+    [
+     897,
+     1,
+     897,
+     1
+    ],
+    [
+     954,
+     1,
+     954,
+     1
+    ],
+    [
+     6914,
+     1,
+     6914,
+     3
+    ],
+    [
+     6923,
+     1,
+     6925,
+     4
+    ],
+    [
+     6930,
+     4,
+     6935,
+     1
+    ],
+    [
+     6944,
+     1,
+     6946,
+     4
+    ],
+    [
+     6951,
+     4,
+     6956,
+     3
+    ],
+    [
+     6963,
+     1,
+     6967,
+     4
+    ],
+    [
+     6970,
+     4,
+     6977,
+     3
+    ],
+    [
+     7007,
+     1,
+     7013,
+     4
+    ],
+    [
+     7016,
+     4,
+     7025,
+     3
+    ],
+    [
+     7030,
+     1,
+     7038,
+     4
+    ],
+    [
+     7042,
+     4,
+     7053,
+     1
+    ],
+    [
+     7057,
+     1,
+     7065,
+     4
+    ],
+    [
+     7069,
+     4,
+     7080,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "src/react/hooks/index.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "032251f32af1ea3cf8b4aba92975353cf49c4bc9",
+   "hunks": [
+    [
+     10,
+     1,
+     10,
+     12
+    ]
+   ]
+  },
+  {
+   "path": "src/react/hooks/useBackgroundQuery.ts",
+   "old_path": null,
+   "mode": "A",
+   "parent_revision_hash": "032251f32af1ea3cf8b4aba92975353cf49c4bc9",
+   "hunks": [
+    [
+     0,
+     0,
+     1,
+     121
+    ]
+   ]
+  },
+  {
+   "path": "src/react/hooks/useSuspenseQuery.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "032251f32af1ea3cf8b4aba92975353cf49c4bc9",
+   "hunks": [
+    [
+     27,
+     1,
+     27,
+     1
+    ],
+    [
+     43,
+     1,
+     43,
+     1
+    ],
+    [
+     55,
+     1,
+     55,
+     1
+    ],
+    [
+     60,
+     1,
+     60,
+     1
+    ],
+    [
+     65,
+     1,
+     65,
+     1
+    ],
+    [
+     147,
+     1,
+     147,
+     1
+    ],
+    [
+     151,
+     1,
+     151,
+     1
+    ],
+    [
+     154,
+     1,
+     154,
+     1
+    ],
+    [
+     157,
+     3,
+     157,
+     3
+    ],
+    [
+     164,
+     1,
+     164,
+     1
+    ],
+    [
+     168,
+     1,
+     168,
+     1
+    ],
+    [
+     173,
+     1,
+     173,
+     1
+    ],
+    [
+     177,
+     1,
+     177,
+     1
+    ],
+    [
+     182,
+     2,
+     182,
+     2
+    ],
+    [
+     234,
+     1,
+     234,
+     1
+    ],
+    [
+     240,
+     4,
+     240,
+     4
+    ],
+    [
+     246,
+     1,
+     246,
+     1
+    ],
+    [
+     250,
+     1,
+     250,
+     1
+    ],
+    [
+     273,
+     1,
+     273,
+     1
+    ]
+   ]
+  }
+ ],
+ "refactorings": [
+  {
+   "type": "Move Class",
+   "description": "Move Class QuerySubscription.__module__ moved to QueryReference.__module__",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/cache/QuerySubscription.ts",
+     "startLine": 1,
+     "endLine": 185,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/cache/QueryReference.ts",
+     "startLine": 1,
+     "endLine": 186,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Move And Rename Class",
+   "description": "Move And Rename Class QuerySubscription.QuerySubscriptionOptions moved and renamed to QueryReference.QueryReferenceOptions",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/cache/QuerySubscription.ts",
+     "startLine": 23,
+     "endLine": 26,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/cache/QueryReference.ts",
+     "startLine": 23,
+     "endLine": 26,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Move And Rename Class",
+   "description": "Move And Rename Class QuerySubscription.QuerySubscription moved and renamed to QueryReference.QueryReference",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/cache/QuerySubscription.ts",
+     "startLine": 28,
+     "endLine": 185,
+     "startColumn": 8,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/cache/QueryReference.ts",
+     "startLine": 28,
+     "endLine": 186,
+     "startColumn": 8,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Rename Method",
+   "description": "Rename Method public getSubscription(cacheKey CacheKey, createObservable () -> ObservableQuery<TData>) renamed to public getQueryRef(cacheKey CacheKey, createObservable () -> ObservableQuery<TData>) in class SuspenseCache.SuspenseCache",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/cache/SuspenseCache.ts",
+     "startLine": 35,
+     "endLine": 52,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/cache/SuspenseCache.ts",
+     "startLine": 35,
+     "endLine": 52,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Rename Attribute",
+   "description": "Rename Attribute subscriptions : Inferred to queryRefs : Inferred in class SuspenseCache.SuspenseCache",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/cache/SuspenseCache.ts",
+     "startLine": 28,
+     "endLine": 28,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/cache/SuspenseCache.ts",
+     "startLine": 28,
+     "endLine": 28,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Attribute Type",
+   "description": "Change Attribute Type letters : {string;string} to letters : {string;number} in class useSuspenseQuery.test.QueryData",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/hooks/__tests__/useSuspenseQuery.test.tsx",
+     "startLine": 165,
+     "endLine": 165,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/hooks/__tests__/useSuspenseQuery.test.tsx",
+     "startLine": 165,
+     "endLine": 165,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Rename Method",
+   "description": "Rename Method private useTrackedSubscriptions(subscription QuerySubscription) renamed to public useTrackedQueryRefs(queryRef QueryReference) in class useSuspenseQuery",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 240,
+     "endLine": 248,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 240,
+     "endLine": 248,
+     "startColumn": 8,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Rename Variable",
+   "description": "Rename Variable subscription : Inferred to queryRef : Inferred in method public useSuspenseQuery_experimental(query DocumentNode|TypedDocumentNode<TData,TVariables>, options SuspenseQueryHookOptions<NoInfer<TData>,NoInfer<TVariables>>) : UseSuspenseQueryResult<TData,TVariables> from class useSuspenseQuery",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 147,
+     "endLine": 149,
+     "startColumn": 9,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 147,
+     "endLine": 149,
+     "startColumn": 3,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 159,
+     "endLine": 159,
+     "startColumn": 3,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 153,
+     "endLine": 157,
+     "startColumn": 3,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 154,
+     "endLine": 156,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 147,
+     "endLine": 149,
+     "startColumn": 9,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 147,
+     "endLine": 149,
+     "startColumn": 3,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 159,
+     "endLine": 159,
+     "startColumn": 3,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 153,
+     "endLine": 157,
+     "startColumn": 3,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 154,
+     "endLine": 156,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Method Access Modifier",
+   "description": "Change Method Access Modifier private to public in method public toApolloError(result ApolloQueryResult<any>) from class useSuspenseQuery",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 234,
+     "endLine": 238,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 234,
+     "endLine": 238,
+     "startColumn": 8,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Method Access Modifier",
+   "description": "Change Method Access Modifier private to public in method public usePromiseVersion() from class useSuspenseQuery",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 250,
+     "endLine": 263,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 250,
+     "endLine": 263,
+     "startColumn": 8,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Method Access Modifier",
+   "description": "Change Method Access Modifier private to public in method public useWatchQueryOptions(query UseWatchQueryOptionsHookOptions<TData,TVariables>, options UseWatchQueryOptionsHookOptions<TData,TVariables>) : WatchQueryOptions<TVariables,TData> from class useSuspenseQuery",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 273,
+     "endLine": 295,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 273,
+     "endLine": 295,
+     "startColumn": 8,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Parameter Type",
+   "description": "Change Parameter Type subscription : QuerySubscription to queryRef : QueryReference in method public useTrackedQueryRefs(queryRef QueryReference) from class useSuspenseQuery",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 240,
+     "endLine": 240,
+     "startColumn": 34,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 243,
+     "endLine": 243,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 240,
+     "endLine": 240,
+     "startColumn": 37,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 243,
+     "endLine": 243,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Rename Variable",
+   "description": "Rename Variable trackedSubscriptions : Inferred to trackedQueryRefs : Inferred in method public useTrackedQueryRefs(queryRef QueryReference) from class useSuspenseQuery",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 241,
+     "endLine": 241,
+     "startColumn": 9,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 243,
+     "endLine": 243,
+     "startColumn": 3,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 246,
+     "endLine": 246,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 241,
+     "endLine": 241,
+     "startColumn": 9,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 243,
+     "endLine": 243,
+     "startColumn": 3,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 246,
+     "endLine": 246,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Rename Parameter",
+   "description": "Rename Parameter subscription : QuerySubscription to queryRef : QueryReference in method public useTrackedQueryRefs(queryRef QueryReference) from class useSuspenseQuery",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 240,
+     "endLine": 240,
+     "startColumn": 34,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 243,
+     "endLine": 243,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 240,
+     "endLine": 240,
+     "startColumn": 37,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 243,
+     "endLine": 243,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Method Access Modifier",
+   "description": "Change Method Access Modifier private to public in method public useTrackedQueryRefs(queryRef QueryReference) from class useSuspenseQuery",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 240,
+     "endLine": 248,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 240,
+     "endLine": 248,
+     "startColumn": 8,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Parameter Type",
+   "description": "Change Parameter Type options : QuerySubscriptionOptions to options : QueryReferenceOptions in method public constructor(observable ObservableQuery<TData>, options QueryReferenceOptions) from class QueryReference.QueryReference",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/cache/QuerySubscription.ts",
+     "startLine": 48,
+     "endLine": 48,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/cache/QuerySubscription.ts",
+     "startLine": 58,
+     "endLine": 58,
+     "startColumn": 7,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/cache/QuerySubscription.ts",
+     "startLine": 89,
+     "endLine": 92,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/cache/QuerySubscription.ts",
+     "startLine": 57,
+     "endLine": 59,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/cache/QueryReference.ts",
+     "startLine": 49,
+     "endLine": 49,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/cache/QueryReference.ts",
+     "startLine": 59,
+     "endLine": 59,
+     "startColumn": 7,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/cache/QueryReference.ts",
+     "startLine": 90,
+     "endLine": 93,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/react/cache/QueryReference.ts",
+     "startLine": 58,
+     "endLine": 60,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Type Alias Access Modifier",
+   "description": "Change Type Alias Access Modifier private to public in type alias useSuspenseQuery.FetchMoreFunction",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 43,
+     "endLine": 53,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 43,
+     "endLine": 53,
+     "startColumn": 8,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Type Alias Access Modifier",
+   "description": "Change Type Alias Access Modifier private to public in type alias useSuspenseQuery.RefetchFunction",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 55,
+     "endLine": 58,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 55,
+     "endLine": 58,
+     "startColumn": 8,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Type Alias Access Modifier",
+   "description": "Change Type Alias Access Modifier private to public in type alias useSuspenseQuery.SubscribeToMoreFunction",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 60,
+     "endLine": 63,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 60,
+     "endLine": 63,
+     "startColumn": 8,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Type Alias Access Modifier",
+   "description": "Change Type Alias Access Modifier private to public in type alias useSuspenseQuery.Version",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 65,
+     "endLine": 65,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/hooks/useSuspenseQuery.ts",
+     "startLine": 65,
+     "endLine": 65,
+     "startColumn": 8,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Move Type Alias",
+   "description": "Move Type Alias QuerySubscription.Listener moved to QueryReference.Listener",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/cache/QuerySubscription.ts",
+     "startLine": 17,
+     "endLine": 17,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/cache/QueryReference.ts",
+     "startLine": 17,
+     "endLine": 17,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Move Type Alias",
+   "description": "Move Type Alias QuerySubscription.FetchMoreOptions moved to QueryReference.FetchMoreOptions",
+   "leftSideLocations": [
+    {
+     "filePath": "src/react/cache/QuerySubscription.ts",
+     "startLine": 19,
+     "endLine": 21,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/react/cache/QueryReference.ts",
+     "startLine": 19,
+     "endLine": 21,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ]
+  }
+ ]
+}
