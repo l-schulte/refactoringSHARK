@@ -26,14 +26,14 @@ def normalize_type(name):
     return normalized
 
 
-def _overlaps(location_start, location_end, hunk_start, hunk_end):
-    """Return True if the location and the hunk line ranges overlap (mirrors rMineSHARK)."""
-    return (
-        (location_start <= hunk_start and hunk_end <= location_end)
-        or (location_start <= hunk_start <= location_end <= hunk_end)
-        or (hunk_start <= location_start and location_end <= hunk_end)
-        or (hunk_start <= location_start <= hunk_end <= location_end)
-    )
+def _overlaps(location_start, location_end, hunk_start, hunk_lines):
+    """Return True if the location contains a changed line of the hunk side, or the point where the other side has lines.
+
+    A side without lines (``hunk_lines`` is 0) starts at the line before that point, as in a unified diff.
+    """
+    if hunk_lines == 0:
+        return location_start <= hunk_start < location_end
+    return location_start <= hunk_start + hunk_lines - 1 and hunk_start <= location_end
 
 
 def _affected_hunks(location, hunks, use_old):
@@ -41,12 +41,10 @@ def _affected_hunks(location, hunks, use_old):
     affected = []
     for hunk in hunks:
         if use_old:
-            start = hunk.old_start
-            end = hunk.old_start + hunk.old_lines
+            start, lines = hunk.old_start, hunk.old_lines
         else:
-            start = hunk.new_start
-            end = hunk.new_start + hunk.new_lines
-        if _overlaps(location["startLine"], location["endLine"], start, end):
+            start, lines = hunk.new_start, hunk.new_lines
+        if _overlaps(location["startLine"], location["endLine"], start, lines):
             affected.append(hunk)
     return affected
 

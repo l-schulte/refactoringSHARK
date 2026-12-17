@@ -68,6 +68,19 @@ class MappingTest(unittest.TestCase):
 
         self.assertEqual(hunks, [])
 
+    def test_overlaps_at_hunk_boundaries(self):
+        # (location_start, location_end, hunk_start, hunk_lines)
+        self.assertTrue(mapping._overlaps(11, 20, 10, 2))  # last hunk line is the first location line
+        self.assertFalse(mapping._overlaps(12, 20, 10, 2))  # hunk ends directly before the location
+        self.assertTrue(mapping._overlaps(5, 10, 10, 2))  # first hunk line is the last location line
+        self.assertFalse(mapping._overlaps(5, 9, 10, 2))  # hunk starts directly after the location
+
+    def test_overlaps_hunk_side_without_lines(self):
+        # The other side has lines between line 10 and 11.
+        self.assertTrue(mapping._overlaps(10, 11, 10, 0))
+        self.assertFalse(mapping._overlaps(5, 10, 10, 0))
+        self.assertFalse(mapping._overlaps(11, 20, 10, 0))
+
     def test_resolve_hunks_matches_hunk_ending_inside_location(self):
         containers = {"src/a.ts": {"hunks": [_hunk(5, 10, 5, 10)]}}
         refactoring = {
