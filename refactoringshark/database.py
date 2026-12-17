@@ -6,7 +6,7 @@ import bson
 from bson import ObjectId
 from pycoshark.mongomodels import Project, VCSSystem, Commit, FileAction, File, Hunk, Refactoring
 
-from refactoringSHARK.mapping import MappingError
+from refactoringshark.mapping import MappingError
 
 log = logging.getLogger("refactoringSHARK.database")
 

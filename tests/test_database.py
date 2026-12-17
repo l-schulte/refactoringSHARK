@@ -7,7 +7,7 @@ import mongoengine
 import mongomock
 
 from pycoshark.mongomodels import Project, VCSSystem, Commit, File, FileAction, Hunk, Refactoring
-from refactoringSHARK import database, mapping
+from refactoringshark import database, mapping
 
 REFACTORING = {
     "type": "Rename Method",

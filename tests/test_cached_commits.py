@@ -21,7 +21,7 @@ import mongomock
 
 from pycoshark.mongomodels import Commit, File, FileAction, Hunk, Project, Refactoring, VCSSystem
 
-import smartshark_plugin
+from refactoringshark import main
 
 CASES = Path(__file__).resolve().parent / "cached_commits"
 
@@ -73,9 +73,9 @@ def replay(case):
             )
 
     cfg = SimpleNamespace(path="unused", refactoringminer_home="unused", timeout=None, max_document_size=16 * 1024 * 1024)
-    with mock.patch.object(smartshark_plugin.RefactoringMiner, "detect_at_commit", return_value=case["refactorings"]), \
-            mock.patch.object(smartshark_plugin.utils, "commit_size", return_value="unused"):
-        smartshark_plugin.process_commit(commit, cfg)
+    with mock.patch.object(main.RefactoringMiner, "detect_at_commit", return_value=case["refactorings"]), \
+            mock.patch.object(main.utils, "commit_size", return_value="unused"):
+        main.process_commit(commit, cfg)
 
     return [
         {

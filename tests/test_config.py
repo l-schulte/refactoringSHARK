@@ -3,7 +3,7 @@ import os
 import unittest
 from unittest.mock import patch
 
-from refactoringSHARK.config import Config
+from refactoringshark.config import Config
 
 
 class ConfigTest(unittest.TestCase):

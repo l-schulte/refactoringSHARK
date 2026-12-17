@@ -2,10 +2,8 @@ Bootstrap: docker
 From: python:3.12-slim-trixie
 
 %files
-    refactoringSHARK /refactoringSHARK/refactoringSHARK
-    smartshark_plugin.py /refactoringSHARK/smartshark_plugin.py
-    setup.py /refactoringSHARK/setup.py
-    requirements.txt /refactoringSHARK/requirements.txt
+    refactoringshark /refactoringSHARK/refactoringshark
+    pyproject.toml /refactoringSHARK/pyproject.toml
     refactoringminer /opt/refactoringminer-patch
 
 %post
@@ -42,7 +40,11 @@ From: python:3.12-slim-trixie
     grep -q "^refactoringminer=${RM_VERSION}$" /opt/refactoringminer/VERSION
 
     chmod +x /opt/refactoringminer/bin/RefactoringMiner
-    pip3 install --no-cache-dir /refactoringSHARK
+    pip install --no-cache-dir \
+        "mongoengine>=0.23.1" \
+        "pymongo>=3.12.2" \
+        "pycoshark @ git+https://github.com/smartshark/pycoSHARK.git@2.0.2"
+    pip install --no-cache-dir --no-deps /refactoringSHARK
 
 %environment
     export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64

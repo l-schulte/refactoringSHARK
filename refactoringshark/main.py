@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-
 """Plugin for execution with serverSHARK: detect refactorings with RefactoringMiner."""
 
 import logging
@@ -10,9 +8,9 @@ import timeit
 from mongoengine import connect
 from pycoshark.utils import get_base_argparser, create_mongodb_uri_string
 
-from refactoringSHARK.config import Config
-from refactoringSHARK import database, mapping, utils
-from refactoringSHARK.miner import RefactoringMiner
+from refactoringshark import __version__, database, mapping, utils
+from refactoringshark.config import Config
+from refactoringshark.miner import RefactoringMiner
 
 log = logging.getLogger("refactoringSHARK")
 log.setLevel(logging.INFO)
@@ -44,7 +42,7 @@ def process_commit(commit, cfg):
     return len(refactorings)
 
 
-def main(args):
+def run(args):
     if args.log_level:
         log.setLevel(args.log_level)
 
@@ -119,8 +117,8 @@ def main(args):
     )
 
 
-if __name__ == "__main__":
-    parser = get_base_argparser("Collect refactorings with RefactoringMiner", "1.0.0")
+def main():
+    parser = get_base_argparser("Collect refactorings with RefactoringMiner", __version__)
     parser.add_argument("--path", help="Path to the repository.", required=True)
     parser.add_argument(
         "-r",
@@ -156,4 +154,8 @@ if __name__ == "__main__":
         choices=["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"],
     )
 
-    main(parser.parse_args())
+    run(parser.parse_args())
+
+
+if __name__ == "__main__":
+    main()

@@ -5,13 +5,15 @@ Collect refactorings for smartSHARK with [RefactoringMiner](https://github.com/t
 refactoringSHARK runs RefactoringMiner on each revision of a repository and stores the detected refactorings in the `refactoring` collection, linked to the commit and to the hunks they touch. It supports all languages RefactoringMiner parses, including JavaScript and TypeScript.
 
 ## Requirements
-- Python 3 with the dependencies from `setup.py` (including pycoSHARK)
+- Python 3.10+ with the dependencies from `pyproject.toml` (including pycoSHARK >= 2.0.2)
 - Java 21+ and an extracted RefactoringMiner distribution (a release, or built with `./gradlew distZip`), pointed to by `REFACTORMINER_HOME` or `--refactoringminer-home`
 
 ## Install
+pycoSHARK is not on PyPI and has to be installed first; the revision we use is in the `Containerfile`.
 ```bash
 python -m venv .
 source bin/activate
+pip install "pycoshark @ git+https://github.com/smartshark/pycoSHARK.git@<ref>"
 pip install .
 ```
 
@@ -42,14 +44,14 @@ A standalone image can be built with the `Containerfile`.
 ## Execution for smartSHARK
 refactoringSHARK needs a checked out repository whose commits were already collected by vcsSHARK.
 ```bash
-REFACTORMINER_HOME=/opt/refactoringminer python smartshark_plugin.py -U $DBUSER -P $DBPASS -H $DBHOST -p $DBPORT -DB $DBNAME -a $AUTHENTICATION_DB --path $PATH_TO_REPOSITORY -u $REPOSITORY_GIT_URI -pn $PROJECT_NAME -r $REVISION
+REFACTORMINER_HOME=/opt/refactoringminer python -m refactoringshark.main -U $DBUSER -P $DBPASS -H $DBHOST -p $DBPORT -DB $DBNAME -a $AUTHENTICATION_DB --path $PATH_TO_REPOSITORY -u $REPOSITORY_GIT_URI -pn $PROJECT_NAME -r $REVISION
 ```
 
 `-r` takes a revision hash or a file with one hash per line; without it, all commits of the repository are processed. `--timeout` sets an optional timeout in seconds per commit.
 
 `--skip-revisions` (serverSHARK argument `skip_revisions`) takes comma-separated full commit hashes that are not analyzed. Each hash must be a commit of the repository, otherwise the run fails. A skipped commit is logged as a warning and counted in the final `finished data extraction` line, and refactorings stored for it by an earlier run are deleted. Use it for commits that cannot be stored: a refactoring document larger than MongoDB's document limit (16 MB) makes the commit fail with an error naming the commit, the refactoring and its size, before the commit's earlier results are touched.
 
-Before storing, refactoringSHARK deletes the refactorings it stored earlier for the same commit, so re-runs do not create duplicates. A refactoring location whose file is not among the commit's changed files raises an error instead of being skipped; known exceptions can be added to `MISSING_PATH_ALLOWLIST` in `refactoringSHARK/mapping.py`. Refactorings are stored with the `detection_tool` `rMiner`, the name inducingSHARK and visualSHARK select by.
+Before storing, refactoringSHARK deletes the refactorings it stored earlier for the same commit, so re-runs do not create duplicates. A refactoring location whose file is not among the commit's changed files raises an error instead of being skipped; known exceptions can be added to `MISSING_PATH_ALLOWLIST` in `refactoringshark/mapping.py`. Refactorings are stored with the `detection_tool` `rMiner`, the name inducingSHARK and visualSHARK select by.
 
 The hunk links follow RefactoringMiner: a location before the commit (mode `D`) is linked to all hunks that contain its lines of the old file, a location after the commit (mode `A`) to all hunks that contain its lines of the new file. If a file was split, i.e. vcsSHARK stored several renames of it or a rename and copies, its old lines are in several diffs and the location is linked to the hunks in each of them. Copies of a file that still exists are not used for the old file, because its changes are in its own file action. For merge commits, only the changes against the first parent are used, as in RefactoringMiner.
 

@@ -4,7 +4,7 @@ import subprocess
 import unittest
 from pathlib import Path
 
-from refactoringSHARK import utils
+from refactoringshark import utils
 
 REPO = Path(__file__).resolve().parents[2] / "repos" / "refactoringSHARK_test_repo"
 

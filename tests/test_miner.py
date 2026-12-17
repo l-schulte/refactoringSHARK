@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from refactoringSHARK.miner import RefactoringMiner, MinerTimeout, MinerError
+from refactoringshark.miner import RefactoringMiner, MinerTimeout, MinerError
 
 REPO = Path(__file__).resolve().parents[2] / "repos" / "refactoringSHARK_test_repo"
 RM_HOME = os.environ.get("REFACTORMINER_HOME")

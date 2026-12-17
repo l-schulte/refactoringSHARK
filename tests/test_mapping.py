@@ -3,7 +3,7 @@
 import unittest
 from types import SimpleNamespace
 
-from refactoringSHARK import mapping
+from refactoringshark import mapping
 
 
 def _hunk(old_start, old_lines, new_start, new_lines, hunk_id="hunk-1"):

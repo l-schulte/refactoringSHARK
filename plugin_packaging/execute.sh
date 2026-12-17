@@ -72,4 +72,4 @@ fi
 apptainer exec \
     "${APPTAINER_ARGS[@]}" \
     "$PLUGIN_PATH/refactoringSHARK.sif" \
-    python3 /refactoringSHARK/smartshark_plugin.py "${ARGS[@]}"
+    python3 -m refactoringshark.main "${ARGS[@]}"

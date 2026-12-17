@@ -6,7 +6,7 @@ COPY tools/RefactoringMiner_fork /app
 RUN ./gradlew installDist --no-daemon -x test
 
 # Stage 2: Runtime image for refactoringSHARK
-FROM python:3.9-slim-bookworm
+FROM python:3.12-slim-trixie
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
@@ -20,7 +20,12 @@ COPY --from=builder /app/build/install/RefactoringMiner /opt/refactoringminer
 RUN chmod +x /opt/refactoringminer/bin/RefactoringMiner
 ENV REFACTORMINER_HOME=/opt/refactoringminer
 
+RUN pip install --no-cache-dir \
+    "mongoengine>=0.23.1" \
+    "pymongo>=3.12.2" \
+    "pycoshark @ git+https://github.com/smartshark/pycoSHARK.git@2.0.2"
+
 ARG PYCOSHARK_SPEC=""
 COPY refactoringSHARK_fork /refactoringSHARK
-RUN pip3 install --no-cache-dir /refactoringSHARK \
-    && if [ -n "$PYCOSHARK_SPEC" ]; then pip3 install --no-cache-dir --no-deps --force-reinstall "$PYCOSHARK_SPEC"; fi
+RUN pip install --no-cache-dir --no-deps /refactoringSHARK \
+    && if [ -n "$PYCOSHARK_SPEC" ]; then pip install --no-cache-dir --no-deps --force-reinstall "$PYCOSHARK_SPEC"; fi

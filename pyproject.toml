@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "refactoringSHARK"
+dynamic = ["version"]
+description = "Collect refactorings for SmartSHARK with RefactoringMiner."
+authors = [{ name = "Lukas Schulte" }]
+requires-python = ">=3.10"
+classifiers = ["License :: OSI Approved :: Apache Software License"]
+dependencies = [
+    "mongoengine>=0.23.1",
+    "pymongo>=3.12.2",
+    "pycoshark>=2.0.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/smartshark/refactoringSHARK"
+
+[project.scripts]
+refactoringshark = "refactoringshark.main:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "refactoringshark.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["refactoringshark*"]
