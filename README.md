@@ -18,7 +18,7 @@ pip install .
 ```
 
 ## Run tests
-The tests use `mongomock`. The RefactoringMiner integration test also needs `REFACTORMINER_HOME` and the test repository `repos/refactoringSHARK_test_repo` next to this checkout; it is skipped otherwise.
+The tests use `mongomock`, installed with `pip install ".[test]"`, and run in GitHub Actions on every push and pull request. The RefactoringMiner integration test also needs `REFACTORMINER_HOME` and the test repository `repos/refactoringSHARK_test_repo` next to this checkout; it is skipped otherwise.
 ```bash
 REFACTORMINER_HOME=/opt/refactoringminer python -m unittest discover -v
 ```

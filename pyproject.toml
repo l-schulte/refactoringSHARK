@@ -15,6 +15,9 @@ dependencies = [
     "pycoshark>=2.0.2",
 ]
 
+[project.optional-dependencies]
+test = ["mongomock>=4.3"]
+
 [project.urls]
 Homepage = "https://github.com/smartshark/refactoringSHARK"
 
