@@ -1,0 +1,641 @@
+{
+ "description": "Merge: the refactored file also differs from the second parent, whose hunks do not overlap",
+ "url": "https://github.com/sequelize/sequelize.git",
+ "revision": "aee7fec4c8d30f09e70051cf36da42f1d3259403",
+ "parents": [
+  "33799294da52c7f628fca8bac21fbc8edfbc05dc",
+  "233072fe63447b273cf91b1f178da05324c80da0"
+ ],
+ "file_actions": [
+  {
+   "path": "changelog.md",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "33799294da52c7f628fca8bac21fbc8edfbc05dc",
+   "hunks": [
+    [
+     5,
+     0,
+     6,
+     2
+    ]
+   ]
+  },
+  {
+   "path": "lib/model.js",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "33799294da52c7f628fca8bac21fbc8edfbc05dc",
+   "hunks": [
+    [
+     604,
+     1,
+     604,
+     1
+    ],
+    [
+     1331,
+     1,
+     1331,
+     1
+    ],
+    [
+     1514,
+     1,
+     1514,
+     6
+    ],
+    [
+     1562,
+     1,
+     1567,
+     1
+    ],
+    [
+     2245,
+     1,
+     2250,
+     1
+    ],
+    [
+     2405,
+     1,
+     2410,
+     1
+    ],
+    [
+     2609,
+     3,
+     2614,
+     4
+    ],
+    [
+     2622,
+     9,
+     2628,
+     12
+    ]
+   ]
+  },
+  {
+   "path": "test/integration/model/count.test.js",
+   "old_path": null,
+   "mode": "A",
+   "parent_revision_hash": "33799294da52c7f628fca8bac21fbc8edfbc05dc",
+   "hunks": [
+    [
+     0,
+     0,
+     1,
+     55
+    ]
+   ]
+  },
+  {
+   "path": "test/integration/model/scope/aggregate.test.js",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "33799294da52c7f628fca8bac21fbc8edfbc05dc",
+   "hunks": [
+    [
+     8,
+     1,
+     8,
+     2
+    ],
+    [
+     13,
+     0,
+     15,
+     3
+    ],
+    [
+     36,
+     0,
+     41,
+     8
+    ],
+    [
+     39,
+     0,
+     52,
+     2
+    ],
+    [
+     49,
+     1,
+     63,
+     12
+    ],
+    [
+     70,
+     0,
+     96,
+     12
+    ]
+   ]
+  },
+  {
+   "path": "test/integration/model/scope/count.test.js",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "33799294da52c7f628fca8bac21fbc8edfbc05dc",
+   "hunks": [
+    [
+     7,
+     0,
+     8,
+     1
+    ],
+    [
+     13,
+     0,
+     15,
+     3
+    ],
+    [
+     26,
+     1,
+     30,
+     1
+    ],
+    [
+     37,
+     0,
+     42,
+     8
+    ],
+    [
+     41,
+     2,
+     53,
+     4
+    ],
+    [
+     50,
+     1,
+     64,
+     12
+    ],
+    [
+     75,
+     0,
+     101,
+     4
+    ]
+   ]
+  },
+  {
+   "path": "test/unit/model/scope.test.js",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "33799294da52c7f628fca8bac21fbc8edfbc05dc",
+   "hunks": [
+    [
+     256,
+     1,
+     256,
+     3
+    ],
+    [
+     278,
+     1,
+     280,
+     3
+    ],
+    [
+     293,
+     1,
+     297,
+     3
+    ],
+    [
+     308,
+     1,
+     314,
+     3
+    ],
+    [
+     328,
+     1,
+     336,
+     3
+    ],
+    [
+     349,
+     1,
+     359,
+     3
+    ],
+    [
+     370,
+     1,
+     382,
+     3
+    ]
+   ]
+  },
+  {
+   "path": "CONTRIBUTING.md",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "233072fe63447b273cf91b1f178da05324c80da0",
+   "hunks": [
+    [
+     36,
+     1,
+     36,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "changelog.md",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "233072fe63447b273cf91b1f178da05324c80da0",
+   "hunks": [
+    [
+     1,
+     0,
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "path": "lib/associations/has-one.js",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "233072fe63447b273cf91b1f178da05324c80da0",
+   "hunks": [
+    [
+     23,
+     0,
+     24,
+     1
+    ],
+    [
+     136,
+     0,
+     138,
+     4
+    ],
+    [
+     193,
+     1,
+     198,
+     4
+    ],
+    [
+     210,
+     0,
+     219,
+     7
+    ]
+   ]
+  },
+  {
+   "path": "lib/data-types.js",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "233072fe63447b273cf91b1f178da05324c80da0",
+   "hunks": [
+    [
+     40,
+     1,
+     40,
+     1
+    ],
+    [
+     620,
+     1,
+     620,
+     2
+    ],
+    [
+     812,
+     0,
+     814,
+     5
+    ]
+   ]
+  },
+  {
+   "path": "lib/model.js",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "233072fe63447b273cf91b1f178da05324c80da0",
+   "hunks": [
+    [
+     1196,
+     1,
+     1196,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "package.json",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "233072fe63447b273cf91b1f178da05324c80da0",
+   "hunks": [
+    [
+     41,
+     2,
+     41,
+     2
+    ],
+    [
+     74,
+     1,
+     74,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "test/integration/associations/scope.test.js",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "233072fe63447b273cf91b1f178da05324c80da0",
+   "hunks": [
+    [
+     20,
+     1,
+     20,
+     5
+    ],
+    [
+     31,
+     0,
+     36,
+     6
+    ],
+    [
+     37,
+     0,
+     48,
+     8
+    ],
+    [
+     65,
+     0,
+     84,
+     54
+    ]
+   ]
+  },
+  {
+   "path": "test/integration/model/scope.test.js",
+   "old_path": null,
+   "mode": "A",
+   "parent_revision_hash": "233072fe63447b273cf91b1f178da05324c80da0",
+   "hunks": [
+    [
+     0,
+     0,
+     1,
+     54
+    ]
+   ]
+  },
+  {
+   "path": "test/integration/model/scope/associations.test.js",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "233072fe63447b273cf91b1f178da05324c80da0",
+   "hunks": [
+    [
+     89,
+     1,
+     89,
+     1
+    ],
+    [
+     109,
+     1,
+     109,
+     1
+    ],
+    [
+     114,
+     1,
+     114,
+     1
+    ],
+    [
+     181,
+     2,
+     181,
+     2
+    ],
+    [
+     220,
+     2,
+     220,
+     2
+    ],
+    [
+     261,
+     2,
+     261,
+     2
+    ]
+   ]
+  },
+  {
+   "path": "test/unit/model/findall.test.js",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "233072fe63447b273cf91b1f178da05324c80da0",
+   "hunks": [
+    [
+     9,
+     1,
+     9,
+     2
+    ],
+    [
+     89,
+     0,
+     91,
+     14
+    ]
+   ]
+  },
+  {
+   "path": "test/unit/model/findone.test.js",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "233072fe63447b273cf91b1f178da05324c80da0",
+   "hunks": [
+    [
+     10,
+     1,
+     10,
+     2
+    ],
+    [
+     69,
+     0,
+     71,
+     11
+    ]
+   ]
+  }
+ ],
+ "refactorings": [
+  {
+   "type": "Invert Condition",
+   "description": "Invert Condition if(sameModel && item.as) to if(!isSameModel || !item.as) in method public $injectScope(options) from class model.Model",
+   "leftSideLocations": [
+    {
+     "filePath": "lib/model.js",
+     "startLine": 2627,
+     "endLine": 2629,
+     "startColumn": 9,
+     "endColumn": 0
+    },
+    {
+     "filePath": "lib/model.js",
+     "startLine": 2610,
+     "endLine": 2636,
+     "startColumn": 22,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "lib/model.js",
+     "startLine": 2632,
+     "endLine": 2632,
+     "startColumn": 9,
+     "endColumn": 0
+    },
+    {
+     "filePath": "lib/model.js",
+     "startLine": 2615,
+     "endLine": 2645,
+     "startColumn": 32,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Rename Variable",
+   "description": "Rename Variable sameModel : Inferred to isSameModel : Inferred in method public $injectScope(options) from class model.Model",
+   "leftSideLocations": [
+    {
+     "filePath": "lib/model.js",
+     "startLine": 2625,
+     "endLine": 2625,
+     "startColumn": 13,
+     "endColumn": 0
+    },
+    {
+     "filePath": "lib/model.js",
+     "startLine": 2625,
+     "endLine": 2625,
+     "startColumn": 9,
+     "endColumn": 0
+    },
+    {
+     "filePath": "lib/model.js",
+     "startLine": 2630,
+     "endLine": 2630,
+     "startColumn": 9,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "lib/model.js",
+     "startLine": 2631,
+     "endLine": 2631,
+     "startColumn": 13,
+     "endColumn": 0
+    },
+    {
+     "filePath": "lib/model.js",
+     "startLine": 2631,
+     "endLine": 2631,
+     "startColumn": 9,
+     "endColumn": 0
+    },
+    {
+     "filePath": "lib/model.js",
+     "startLine": 2632,
+     "endLine": 2632,
+     "startColumn": 39,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Localize Parameter",
+   "description": "Localize Parameter scope : Inferred to scope : Inferred in method public $injectScope(options) from class model.Model",
+   "leftSideLocations": [
+    {
+     "filePath": "lib/model.js",
+     "startLine": 2610,
+     "endLine": 2610,
+     "startColumn": 32,
+     "endColumn": 0
+    },
+    {
+     "filePath": "lib/model.js",
+     "startLine": 2613,
+     "endLine": 2613,
+     "startColumn": 3,
+     "endColumn": 0
+    },
+    {
+     "filePath": "lib/model.js",
+     "startLine": 2623,
+     "endLine": 2634,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "lib/model.js",
+     "startLine": 2618,
+     "endLine": 2635,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "lib/model.js",
+     "startLine": 2617,
+     "endLine": 2617,
+     "startColumn": 7,
+     "endColumn": 0
+    },
+    {
+     "filePath": "lib/model.js",
+     "startLine": 2619,
+     "endLine": 2619,
+     "startColumn": 3,
+     "endColumn": 0
+    },
+    {
+     "filePath": "lib/model.js",
+     "startLine": 2629,
+     "endLine": 2643,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "lib/model.js",
+     "startLine": 2624,
+     "endLine": 2644,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ]
+  }
+ ]
+}

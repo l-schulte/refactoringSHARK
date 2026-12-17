@@ -1,0 +1,624 @@
+{
+ "description": "Split file: GraphQLResponse.ts is renamed to two files, its old lines are in both diffs",
+ "url": "https://github.com/apollographql/apollo-client.git",
+ "revision": "20537877c83e4f2cff203a78c61cce862514de26",
+ "parents": [
+  "a0c19a529a5b68437d68e0980f737b8e6c3f7a5f"
+ ],
+ "file_actions": [
+  {
+   "path": "src/core/MutationResponse.ts",
+   "old_path": "src/core/GraphQLResponse.ts",
+   "mode": "R",
+   "parent_revision_hash": "a0c19a529a5b68437d68e0980f737b8e6c3f7a5f",
+   "hunks": [
+    [
+     2,
+     0,
+     3,
+     1
+    ],
+    [
+     8,
+     6,
+     9,
+     11
+    ],
+    [
+     17,
+     1,
+     23,
+     5
+    ],
+    [
+     23,
+     7,
+     33,
+     5
+    ],
+    [
+     36,
+     8,
+     43,
+     0
+    ]
+   ]
+  },
+  {
+   "path": "src/core/QueryInfo.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "a0c19a529a5b68437d68e0980f737b8e6c3f7a5f",
+   "hunks": [
+    [
+     24,
+     1,
+     23,
+     0
+    ],
+    [
+     26,
+     0,
+     26,
+     1
+    ],
+    [
+     30,
+     0,
+     31,
+     1
+    ],
+    [
+     169,
+     1,
+     170,
+     1
+    ],
+    [
+     354,
+     1,
+     355,
+     1
+    ],
+    [
+     409,
+     1,
+     410,
+     1
+    ],
+    [
+     615,
+     1,
+     616,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "src/core/QueryManager.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "a0c19a529a5b68437d68e0980f737b8e6c3f7a5f",
+   "hunks": [
+    [
+     78,
+     1,
+     77,
+     0
+    ],
+    [
+     105,
+     0,
+     105,
+     2
+    ],
+    [
+     326,
+     1,
+     327,
+     1
+    ],
+    [
+     1038,
+     1,
+     1039,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "src/core/QueryResponse.ts",
+   "old_path": "src/core/GraphQLResponse.ts",
+   "mode": "R",
+   "parent_revision_hash": "a0c19a529a5b68437d68e0980f737b8e6c3f7a5f",
+   "hunks": [
+    [
+     8,
+     6,
+     8,
+     7
+    ],
+    [
+     17,
+     1,
+     18,
+     1
+    ],
+    [
+     23,
+     7,
+     24,
+     5
+    ]
+   ]
+  }
+ ],
+ "refactorings": [
+  {
+   "type": "Change Parameter Type",
+   "description": "Change Parameter Type response : GraphQLResponse<TData> to response : QueryResponse<TData,TVariables> in method public markQueryResult(incoming ApolloLink.Result<TData>, request QueryRequest<TData,TVariables>, response QueryResponse<TData,TVariables>) : MarkQueryResult<DataValue.Complete<TData>|DataValue.Streaming<TData>,ExtensionsWithStreamInfo> from class QueryInfo.QueryInfo",
+   "leftSideLocations": [
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 169,
+     "endLine": 169,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 205,
+     "endLine": 205,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 213,
+     "endLine": 215,
+     "startColumn": 7,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 214,
+     "endLine": 214,
+     "startColumn": 22,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 327,
+     "endLine": 334,
+     "startColumn": 11,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 336,
+     "endLine": 342,
+     "startColumn": 11,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 217,
+     "endLine": 237,
+     "startColumn": 7,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 170,
+     "endLine": 170,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 206,
+     "endLine": 206,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 214,
+     "endLine": 216,
+     "startColumn": 7,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 215,
+     "endLine": 215,
+     "startColumn": 22,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 328,
+     "endLine": 335,
+     "startColumn": 11,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 337,
+     "endLine": 343,
+     "startColumn": 11,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 218,
+     "endLine": 238,
+     "startColumn": 7,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Parameter Type",
+   "description": "Change Parameter Type response : GraphQLResponse<TData> to response : QueryResponse<TData,any> in method private getIncrementalInfo(result MarkQueryResult<any,ExtensionsWithStreamInfo>, response QueryResponse<TData,any>, isNetworkOnly {boolean}) from class QueryInfo.QueryInfo",
+   "leftSideLocations": [
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 354,
+     "endLine": 354,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 357,
+     "endLine": 357,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 367,
+     "endLine": 367,
+     "startColumn": 9,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 355,
+     "endLine": 355,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 358,
+     "endLine": 358,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 368,
+     "endLine": 368,
+     "startColumn": 9,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Parameter Type",
+   "description": "Change Parameter Type response : GraphQLResponse<TData> to response : MutationResponse<TData,TVariables,TCache> in method public markMutationResult(request MutationRequest<TData,TVariables,TCache>, response MutationResponse<TData,TVariables,TCache>, incoming ApolloLink.Result<TData>, cache {TCache;string}, removeOptimistic {TCache;string}) : Promise<FormattedExecutionResult<DataValue.Complete<TData>|DataValue.Streaming<TData>,ExtensionsWithStreamInfo>> from class QueryInfo.QueryInfo",
+   "leftSideLocations": [
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 409,
+     "endLine": 409,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 427,
+     "endLine": 441,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 562,
+     "endLine": 571,
+     "startColumn": 13,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 575,
+     "endLine": 582,
+     "startColumn": 13,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 410,
+     "endLine": 410,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 428,
+     "endLine": 442,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 563,
+     "endLine": 572,
+     "startColumn": 13,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 576,
+     "endLine": 583,
+     "startColumn": 13,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Parameter Type",
+   "description": "Change Parameter Type response : GraphQLResponse<TData> to response : MutationResponse<TData,TVariables,TCache> in method public markMutationOptimistic(request MutationRequest<TData,TVariables,TCache>, response MutationResponse<TData,TVariables,TCache>) from class QueryInfo.QueryInfo",
+   "leftSideLocations": [
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 615,
+     "endLine": 615,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 625,
+     "endLine": 630,
+     "startColumn": 9,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 616,
+     "endLine": 616,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryInfo.ts",
+     "startLine": 626,
+     "endLine": 631,
+     "startColumn": 9,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Attribute Type",
+   "description": "Change Attribute Type request : GraphQLRequest to request : MutationRequest<TData,TVariables,TCache> in class MutationResponse.MutationResponse",
+   "leftSideLocations": [
+    {
+     "filePath": "src/core/GraphQLResponse.ts",
+     "startLine": 23,
+     "endLine": 23,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/core/MutationResponse.ts",
+     "startLine": 33,
+     "endLine": 33,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Merge Variable",
+   "description": "Merge Variable [incrementalHandler : Incremental.Handler, request : GraphQLRequest] to options : MutationResponse.Options<TData,TVariables,TCache> in method public constructor(options MutationResponse.Options<TData,TVariables,TCache>) from class MutationResponse.MutationResponse",
+   "leftSideLocations": [
+    {
+     "filePath": "src/core/GraphQLResponse.ts",
+     "startLine": 18,
+     "endLine": 18,
+     "startColumn": 3,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/GraphQLResponse.ts",
+     "startLine": 23,
+     "endLine": 23,
+     "startColumn": 3,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/GraphQLResponse.ts",
+     "startLine": 25,
+     "endLine": 30,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/core/MutationResponse.ts",
+     "startLine": 35,
+     "endLine": 35,
+     "startColumn": 15,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/MutationResponse.ts",
+     "startLine": 35,
+     "endLine": 38,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Parameter Type",
+   "description": "Change Parameter Type options : GraphQLResponse.Options to options : MutationResponse.Options<TData,TVariables,TCache> in method public constructor(options MutationResponse.Options<TData,TVariables,TCache>) from class MutationResponse.MutationResponse",
+   "leftSideLocations": [
+    {
+     "filePath": "src/core/GraphQLResponse.ts",
+     "startLine": 25,
+     "endLine": 25,
+     "startColumn": 15,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/core/MutationResponse.ts",
+     "startLine": 35,
+     "endLine": 35,
+     "startColumn": 15,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Move And Rename Class",
+   "description": "Move And Rename Class GraphQLResponse.GraphQLResponse moved and renamed to MutationResponse.MutationResponse",
+   "leftSideLocations": [
+    {
+     "filePath": "src/core/GraphQLResponse.ts",
+     "startLine": 17,
+     "endLine": 61,
+     "startColumn": 8,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/core/MutationResponse.ts",
+     "startLine": 23,
+     "endLine": 61,
+     "startColumn": 8,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Move Method",
+   "description": "Move Method public pending() from class GraphQLResponse.GraphQLResponse to public pending() from class QueryResponse.QueryResponse",
+   "leftSideLocations": [
+    {
+     "filePath": "src/core/GraphQLResponse.ts",
+     "startLine": 36,
+     "endLine": 38,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/core/QueryResponse.ts",
+     "startLine": 35,
+     "endLine": 37,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Move Method",
+   "description": "Move Method public getPendingType(id string) from class GraphQLResponse.GraphQLResponse to public getPendingType(id string) from class QueryResponse.QueryResponse",
+   "leftSideLocations": [
+    {
+     "filePath": "src/core/GraphQLResponse.ts",
+     "startLine": 40,
+     "endLine": 42,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/core/QueryResponse.ts",
+     "startLine": 39,
+     "endLine": 41,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Extract Class",
+   "description": "Extract Class QueryResponse.QueryResponse from class GraphQLResponse.GraphQLResponse",
+   "leftSideLocations": [
+    {
+     "filePath": "src/core/GraphQLResponse.ts",
+     "startLine": 17,
+     "endLine": 61,
+     "startColumn": 8,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/GraphQLResponse.ts",
+     "startLine": 36,
+     "endLine": 38,
+     "startColumn": 3,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/GraphQLResponse.ts",
+     "startLine": 40,
+     "endLine": 42,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/core/MutationResponse.ts",
+     "startLine": 23,
+     "endLine": 61,
+     "startColumn": 8,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryResponse.ts",
+     "startLine": 18,
+     "endLine": 60,
+     "startColumn": 8,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryResponse.ts",
+     "startLine": 35,
+     "endLine": 37,
+     "startColumn": 3,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/core/QueryResponse.ts",
+     "startLine": 39,
+     "endLine": 41,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ]
+  }
+ ]
+}

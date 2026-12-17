@@ -1,0 +1,46 @@
+[
+ {
+  "type": "move_class",
+  "description": "Move Class MSC3903ECDHv1RendezvousChannel.EncryptedPayload moved to MSC3903ECDHv2RendezvousChannel.EncryptedPayload",
+  "hunks": [
+   "D 53-56: src/rendezvous/channels/MSC3903ECDHv1RendezvousChannel.ts @@ -46,12 +52,0 @@ parent 41782c45"
+  ]
+ },
+ {
+  "type": "move_class",
+  "description": "Move Class MSC3903ECDHv1RendezvousChannel.PlainTextPayload moved to MSC3903ECDHv2RendezvousChannel.PlainTextPayload",
+  "hunks": [
+   "D 48-51: src/rendezvous/channels/MSC3903ECDHv1RendezvousChannel.ts @@ -46,12 +52,0 @@ parent 41782c45",
+   "A 49-52: src/rendezvous/channels/MSC3903ECDHv2RendezvousChannel.ts @@ -49,1 +50,1 @@ parent 41782c45"
+  ]
+ },
+ {
+  "type": "change_attribute_type",
+  "description": "Change Attribute Type algorithm : typeof ECDH_V1.name|typeof ECDH_V1.altName to algorithm : typeof ECDH_V2.name|typeof ECDH_V2.altName|typeof ECDH_V1.name|typeof ECDH_V1.altName in class MSC3903ECDHv2RendezvousChannel.PlainTextPayload",
+  "hunks": [
+   "D 49-49: src/rendezvous/channels/MSC3903ECDHv1RendezvousChannel.ts @@ -46,12 +52,0 @@ parent 41782c45",
+   "A 50-50: src/rendezvous/channels/MSC3903ECDHv2RendezvousChannel.ts @@ -49,1 +50,1 @@ parent 41782c45"
+  ]
+ },
+ {
+  "type": "move_type_alias",
+  "description": "Move Type Alias MSC3903ECDHv1RendezvousChannel.MSC3903ECDHPayload moved to MSC3903ECDHv2RendezvousChannel.MSC3903ECDHPayload",
+  "hunks": [
+   "D 46-46: src/rendezvous/channels/MSC3903ECDHv1RendezvousChannel.ts @@ -46,12 +52,0 @@ parent 41782c45"
+  ]
+ },
+ {
+  "type": "move_class",
+  "description": "Move Class ecdh.spec.__module__ moved to ecdhv1.spec.__module__",
+  "hunks": [
+   "D 17-172: spec/unit/rendezvous/ecdhv2.spec.ts @@ -19,1 +19,1 @@ parent 41782c45",
+   "D 17-172: spec/unit/rendezvous/ecdhv2.spec.ts @@ -27,1 +27,1 @@ parent 41782c45",
+   "D 17-172: spec/unit/rendezvous/ecdhv2.spec.ts @@ -40,3 +40,3 @@ parent 41782c45",
+   "D 17-172: spec/unit/rendezvous/ecdhv2.spec.ts @@ -65,3 +65,3 @@ parent 41782c45",
+   "D 17-172: spec/unit/rendezvous/ecdhv2.spec.ts @@ -90,3 +90,3 @@ parent 41782c45",
+   "D 17-172: spec/unit/rendezvous/ecdhv2.spec.ts @@ -112,3 +112,3 @@ parent 41782c45",
+   "D 17-172: spec/unit/rendezvous/ecdhv2.spec.ts @@ -138,3 +138,3 @@ parent 41782c45",
+   "D 17-172: spec/unit/rendezvous/ecdhv2.spec.ts @@ -162,1 +162,1 @@ parent 41782c45"
+  ]
+ }
+]

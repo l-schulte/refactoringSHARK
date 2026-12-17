@@ -1,0 +1,110 @@
+[
+ {
+  "type": "change_attribute_type",
+  "description": "Change Attribute Type models : Inferred to models : ModelStatic[] in class model-manager.ModelManager",
+  "hunks": [
+   "D 9-9: packages/core/src/model-manager.ts @@ -8,3 +10,6 @@ parent 40ed9e15",
+   "A 11-11: packages/core/src/model-manager.ts @@ -8,3 +10,6 @@ parent 40ed9e15"
+  ]
+ },
+ {
+  "type": "change_attribute_type",
+  "description": "Change Attribute Type sequelize : Inferred to sequelize : Sequelize in class model-manager.ModelManager",
+  "hunks": [
+   "D 10-10: packages/core/src/model-manager.ts @@ -8,3 +10,6 @@ parent 40ed9e15",
+   "A 10-10: packages/core/src/model-manager.ts @@ -8,3 +10,6 @@ parent 40ed9e15"
+  ]
+ },
+ {
+  "type": "change_attribute_access_modifier",
+  "description": "Change Attribute Access Modifier public to private in attribute private sequelize : Sequelize from class model-manager.ModelManager",
+  "hunks": [
+   "D 10-10: packages/core/src/model-manager.ts @@ -8,3 +10,6 @@ parent 40ed9e15",
+   "A 10-10: packages/core/src/model-manager.ts @@ -8,3 +10,6 @@ parent 40ed9e15"
+  ]
+ },
+ {
+  "type": "change_parameter_type",
+  "description": "Change Parameter Type sequelize : Inferred to sequelize : Sequelize in method public constructor(sequelize Sequelize) from class model-manager.ModelManager",
+  "hunks": [
+   "D 8-8: packages/core/src/model-manager.ts @@ -8,3 +10,6 @@ parent 40ed9e15",
+   "D 10-10: packages/core/src/model-manager.ts @@ -8,3 +10,6 @@ parent 40ed9e15",
+   "A 13-13: packages/core/src/model-manager.ts @@ -8,3 +10,6 @@ parent 40ed9e15",
+   "A 15-15: packages/core/src/model-manager.ts @@ -8,3 +10,6 @@ parent 40ed9e15"
+  ]
+ },
+ {
+  "type": "change_parameter_type",
+  "description": "Change Parameter Type model : Inferred to model : T in method public addModel(model T) : T from class model-manager.ModelManager",
+  "hunks": [
+   "D 13-13: packages/core/src/model-manager.ts @@ -13,3 +18,3 @@ parent 40ed9e15",
+   "D 14-14: packages/core/src/model-manager.ts @@ -13,3 +18,3 @@ parent 40ed9e15",
+   "D 15-15: packages/core/src/model-manager.ts @@ -13,3 +18,3 @@ parent 40ed9e15",
+   "A 18-18: packages/core/src/model-manager.ts @@ -13,3 +18,3 @@ parent 40ed9e15",
+   "A 19-19: packages/core/src/model-manager.ts @@ -13,3 +18,3 @@ parent 40ed9e15",
+   "A 20-20: packages/core/src/model-manager.ts @@ -13,3 +18,3 @@ parent 40ed9e15"
+  ]
+ },
+ {
+  "type": "change_parameter_type",
+  "description": "Change Parameter Type modelToRemove : Inferred to modelToRemove : ModelStatic in method public removeModel(modelToRemove ModelStatic) : void from class model-manager.ModelManager",
+  "hunks": [
+   "D 20-20: packages/core/src/model-manager.ts @@ -20,4 +25,6 @@ parent 40ed9e15",
+   "D 21-21: packages/core/src/model-manager.ts @@ -20,4 +25,6 @@ parent 40ed9e15",
+   "D 23-23: packages/core/src/model-manager.ts @@ -20,4 +25,6 @@ parent 40ed9e15",
+   "A 25-25: packages/core/src/model-manager.ts @@ -20,4 +25,6 @@ parent 40ed9e15",
+   "A 27-27: packages/core/src/model-manager.ts @@ -20,4 +25,6 @@ parent 40ed9e15",
+   "A 30-30: packages/core/src/model-manager.ts @@ -20,4 +25,6 @@ parent 40ed9e15"
+  ]
+ },
+ {
+  "type": "change_parameter_type",
+  "description": "Change Parameter Type modelName : Inferred to modelName : string in method public getModel(modelName string) : ModelStatic|undefined from class model-manager.ModelManager",
+  "hunks": [
+   "D 26-26: packages/core/src/model-manager.ts @@ -26,1 +33,1 @@ parent 40ed9e15",
+   "A 33-33: packages/core/src/model-manager.ts @@ -26,1 +33,1 @@ parent 40ed9e15"
+  ]
+ },
+ {
+  "type": "change_parameter_type",
+  "description": "Change Parameter Type callback : Inferred to callback : (ModelStatic) -> boolean in method public findModel(callback (ModelStatic) -> boolean) : ModelStatic|undefined from class model-manager.ModelManager",
+  "hunks": [
+   "D 30-30: packages/core/src/model-manager.ts @@ -30,1 +37,3 @@ parent 40ed9e15",
+   "A 38-38: packages/core/src/model-manager.ts @@ -30,1 +37,3 @@ parent 40ed9e15"
+  ]
+ },
+ {
+  "type": "change_parameter_type",
+  "description": "Change Parameter Type targetModel : Inferred to targetModel : ModelStatic in method public hasModel(targetModel ModelStatic) : boolean from class model-manager.ModelManager",
+  "hunks": [
+   "D 34-34: packages/core/src/model-manager.ts @@ -34,1 +43,1 @@ parent 40ed9e15",
+   "A 43-43: packages/core/src/model-manager.ts @@ -34,1 +43,1 @@ parent 40ed9e15"
+  ]
+ },
+ {
+  "type": "change_variable_type",
+  "description": "Change Variable Type error : Inferred to error : unknown in method public getModelsTopoSortedByForeignKey() : ModelStatic[]|null from class model-manager.ModelManager",
+  "hunks": [
+   "D 81-81: packages/core/src/model-manager.ts @@ -81,2 +90,5 @@ parent 40ed9e15",
+   "D 82-84: packages/core/src/model-manager.ts @@ -81,2 +90,5 @@ parent 40ed9e15",
+   "A 90-90: packages/core/src/model-manager.ts @@ -81,2 +90,5 @@ parent 40ed9e15",
+   "A 91-96: packages/core/src/model-manager.ts @@ -81,2 +90,5 @@ parent 40ed9e15"
+  ]
+ },
+ {
+  "type": "change_parameter_type",
+  "description": "Change Parameter Type iterator : Inferred to iterator : (ModelStatic) -> void in method public forEachModel(iterator (ModelStatic) -> void, options {boolean}) from class model-manager.ModelManager",
+  "hunks": [
+   "D 106-106: packages/core/src/model-manager.ts @@ -106,1 +119,4 @@ parent 40ed9e15",
+   "A 120-120: packages/core/src/model-manager.ts @@ -106,1 +119,4 @@ parent 40ed9e15"
+  ]
+ },
+ {
+  "type": "change_parameter_type",
+  "description": "Change Parameter Type options : Inferred to options : {boolean} in method public forEachModel(iterator (ModelStatic) -> void, options {boolean}) from class model-manager.ModelManager",
+  "hunks": [
+   "D 106-106: packages/core/src/model-manager.ts @@ -106,1 +119,4 @@ parent 40ed9e15",
+   "A 121-121: packages/core/src/model-manager.ts @@ -106,1 +119,4 @@ parent 40ed9e15"
+  ]
+ }
+]

@@ -1,0 +1,459 @@
+{
+ "description": "Merge with renamed files: all links are lost when the second parent's hunks are used",
+ "url": "https://github.com/matrix-org/matrix-js-sdk.git",
+ "revision": "ce3ff1731d4ca7b2744fbe77e3992d6229750bae",
+ "parents": [
+  "fbb2a7067a99cd153a313c735f64ec6e36d32702",
+  "74f76b44b522ba8fb141e45f2a0d281445d87f07"
+ ],
+ "file_actions": [
+  {
+   "path": ".github/workflows/release-npm.yml",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "fbb2a7067a99cd153a313c735f64ec6e36d32702",
+   "hunks": [
+    [
+     38,
+     1,
+     38,
+     5
+    ],
+    [
+     44,
+     3,
+     48,
+     1
+    ]
+   ]
+  },
+  {
+   "path": ".github/workflows/release.yml",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "fbb2a7067a99cd153a313c735f64ec6e36d32702",
+   "hunks": [
+    [
+     31,
+     0,
+     32,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "CHANGELOG.md",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "fbb2a7067a99cd153a313c735f64ec6e36d32702",
+   "hunks": [
+    [
+     0,
+     0,
+     1,
+     24
+    ]
+   ]
+  },
+  {
+   "path": "package.json",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "fbb2a7067a99cd153a313c735f64ec6e36d32702",
+   "hunks": [
+    [
+     3,
+     1,
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "src/@types/event.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "fbb2a7067a99cd153a313c735f64ec6e36d32702",
+   "hunks": [
+    [
+     140,
+     0,
+     141,
+     2
+    ]
+   ]
+  },
+  {
+   "path": "src/matrixrtc/MatrixRTCSession.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "fbb2a7067a99cd153a313c735f64ec6e36d32702",
+   "hunks": [
+    [
+     257,
+     0,
+     258,
+     11
+    ],
+    [
+     265,
+     1,
+     276,
+     1
+    ],
+    [
+     279,
+     1,
+     290,
+     1
+    ],
+    [
+     284,
+     1,
+     295,
+     1
+    ],
+    [
+     290,
+     1,
+     301,
+     1
+    ],
+    [
+     315,
+     1,
+     326,
+     1
+    ],
+    [
+     335,
+     1,
+     346,
+     1
+    ],
+    [
+     340,
+     1,
+     351,
+     1
+    ],
+    [
+     344,
+     1,
+     355,
+     1
+    ],
+    [
+     372,
+     1,
+     383,
+     1
+    ],
+    [
+     376,
+     1,
+     387,
+     1
+    ],
+    [
+     516,
+     1,
+     527,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "spec/unit/matrixrtc/MembershipManager.spec.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "74f76b44b522ba8fb141e45f2a0d281445d87f07",
+   "hunks": [
+    [
+     22,
+     4,
+     22,
+     5
+    ],
+    [
+     46,
+     0,
+     48,
+     1
+    ],
+    [
+     49,
+     1,
+     51,
+     1
+    ],
+    [
+     342,
+     0,
+     345,
+     1
+    ],
+    [
+     473,
+     4,
+     476,
+     4
+    ],
+    [
+     485,
+     3,
+     488,
+     3
+    ],
+    [
+     490,
+     2,
+     493,
+     8
+    ],
+    [
+     605,
+     0,
+     615,
+     64
+    ]
+   ]
+  },
+  {
+   "path": "spec/unit/matrixrtc/mocks.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "74f76b44b522ba8fb141e45f2a0d281445d87f07",
+   "hunks": [
+    [
+     28,
+     1,
+     28,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "src/client.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "74f76b44b522ba8fb141e45f2a0d281445d87f07",
+   "hunks": [
+    [
+     242,
+     0,
+     243,
+     1
+    ],
+    [
+     3354,
+     1,
+     3355,
+     1
+    ],
+    [
+     3377,
+     1,
+     3378,
+     4
+    ],
+    [
+     3401,
+     1,
+     3405,
+     1
+    ],
+    [
+     3423,
+     1,
+     3427,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "src/errors.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "74f76b44b522ba8fb141e45f2a0d281445d87f07",
+   "hunks": [
+    [
+     54,
+     0,
+     55,
+     10
+    ]
+   ]
+  },
+  {
+   "path": "src/matrixrtc/LegacyMembershipManager.ts",
+   "old_path": "src/matrixrtc/MembershipManager.ts",
+   "mode": "R",
+   "parent_revision_hash": "74f76b44b522ba8fb141e45f2a0d281445d87f07",
+   "hunks": [
+    [
+     0,
+     0,
+     1,
+     16
+    ],
+    [
+     14,
+     38,
+     30,
+     1
+    ],
+    [
+     67,
+     1,
+     46,
+     2
+    ]
+   ]
+  },
+  {
+   "path": "src/matrixrtc/MatrixRTCSession.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "74f76b44b522ba8fb141e45f2a0d281445d87f07",
+   "hunks": [
+    [
+     28,
+     2,
+     28,
+     3
+    ],
+    [
+     41,
+     0,
+     43,
+     2
+    ],
+    [
+     54,
+     0,
+     58,
+     1
+    ],
+    [
+     58,
+     0,
+     63,
+     5
+    ],
+    [
+     66,
+     0,
+     76,
+     11
+    ],
+    [
+     92,
+     0,
+     113,
+     4
+    ],
+    [
+     321,
+     1,
+     344,
+     0
+    ],
+    [
+     326,
+     3,
+     349,
+     10
+    ],
+    [
+     332,
+     1,
+     362,
+     4
+    ]
+   ]
+  },
+  {
+   "path": "src/matrixrtc/NewMembershipManager.ts",
+   "old_path": null,
+   "mode": "A",
+   "parent_revision_hash": "74f76b44b522ba8fb141e45f2a0d281445d87f07",
+   "hunks": [
+    [
+     0,
+     0,
+     1,
+     873
+    ]
+   ]
+  }
+ ],
+ "refactorings": [
+  {
+   "type": "Rename Parameter",
+   "description": "Rename Parameter room : Pick<Room,'getLiveTimeline'|'roomId'|'getVersion'|'hasMembershipState'> to roomSubset : Pick<Room,'getLiveTimeline'|'roomId'|'getVersion'|'hasMembershipState'> in method public constructor(client Pick<MatrixClient,'getUserId'|'getDeviceId'|'sendStateEvent'|'_unstable_sendDelayedStateEvent'|'_unstable_updateDelayedEvent'|'sendEvent'|'cancelPendingEvent'>, roomSubset Pick<Room,'getLiveTimeline'|'roomId'|'getVersion'|'hasMembershipState'>, memberships CallMembership[]) from class MatrixRTCSession.MatrixRTCSession",
+   "leftSideLocations": [
+    {
+     "filePath": "src/matrixrtc/MatrixRTCSession.ts",
+     "startLine": 279,
+     "endLine": 279,
+     "startColumn": 9,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/matrixrtc/MatrixRTCSession.ts",
+     "startLine": 290,
+     "endLine": 290,
+     "startColumn": 9,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Rename Attribute",
+   "description": "Rename Attribute room : Pick<Room,'getLiveTimeline'|'roomId'|'getVersion'|'hasMembershipState'> to roomSubset : Pick<Room,'getLiveTimeline'|'roomId'|'getVersion'|'hasMembershipState'> in class MatrixRTCSession.MatrixRTCSession",
+   "leftSideLocations": [
+    {
+     "filePath": "src/matrixrtc/MatrixRTCSession.ts",
+     "startLine": 279,
+     "endLine": 279,
+     "startColumn": 9,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/matrixrtc/MatrixRTCSession.ts",
+     "startLine": 290,
+     "endLine": 290,
+     "startColumn": 9,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Attribute Access Modifier",
+   "description": "Change Attribute Access Modifier public to private in attribute private roomSubset : Pick<Room,'getLiveTimeline'|'roomId'|'getVersion'|'hasMembershipState'> from class MatrixRTCSession.MatrixRTCSession",
+   "leftSideLocations": [
+    {
+     "filePath": "src/matrixrtc/MatrixRTCSession.ts",
+     "startLine": 279,
+     "endLine": 279,
+     "startColumn": 9,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/matrixrtc/MatrixRTCSession.ts",
+     "startLine": 290,
+     "endLine": 290,
+     "startColumn": 9,
+     "endColumn": 0
+    }
+   ]
+  }
+ ]
+}

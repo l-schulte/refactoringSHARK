@@ -1,0 +1,36 @@
+[
+ {
+  "type": "invert_condition",
+  "description": "Invert Condition if(sameModel && item.as) to if(!isSameModel || !item.as) in method public $injectScope(options) from class model.Model",
+  "hunks": [
+   "D 2627-2629: lib/model.js @@ -2622,9 +2628,12 @@ parent 33799294",
+   "D 2610-2636: lib/model.js @@ -2609,3 +2614,4 @@ parent 33799294",
+   "D 2610-2636: lib/model.js @@ -2622,9 +2628,12 @@ parent 33799294",
+   "A 2632-2632: lib/model.js @@ -2622,9 +2628,12 @@ parent 33799294",
+   "A 2615-2645: lib/model.js @@ -2609,3 +2614,4 @@ parent 33799294",
+   "A 2615-2645: lib/model.js @@ -2622,9 +2628,12 @@ parent 33799294"
+  ]
+ },
+ {
+  "type": "rename_variable",
+  "description": "Rename Variable sameModel : Inferred to isSameModel : Inferred in method public $injectScope(options) from class model.Model",
+  "hunks": [
+   "D 2625-2625: lib/model.js @@ -2622,9 +2628,12 @@ parent 33799294",
+   "D 2630-2630: lib/model.js @@ -2622,9 +2628,12 @@ parent 33799294",
+   "A 2631-2631: lib/model.js @@ -2622,9 +2628,12 @@ parent 33799294",
+   "A 2632-2632: lib/model.js @@ -2622,9 +2628,12 @@ parent 33799294"
+  ]
+ },
+ {
+  "type": "localize_parameter",
+  "description": "Localize Parameter scope : Inferred to scope : Inferred in method public $injectScope(options) from class model.Model",
+  "hunks": [
+   "D 2610-2610: lib/model.js @@ -2609,3 +2614,4 @@ parent 33799294",
+   "D 2623-2634: lib/model.js @@ -2622,9 +2628,12 @@ parent 33799294",
+   "D 2618-2635: lib/model.js @@ -2622,9 +2628,12 @@ parent 33799294",
+   "A 2617-2617: lib/model.js @@ -2609,3 +2614,4 @@ parent 33799294",
+   "A 2629-2643: lib/model.js @@ -2622,9 +2628,12 @@ parent 33799294",
+   "A 2624-2644: lib/model.js @@ -2622,9 +2628,12 @@ parent 33799294"
+  ]
+ }
+]

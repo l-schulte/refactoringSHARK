@@ -1,0 +1,110 @@
+[
+ {
+  "type": "change_parameter_type",
+  "description": "Change Parameter Type response : GraphQLResponse<TData> to response : QueryResponse<TData,TVariables> in method public markQueryResult(incoming ApolloLink.Result<TData>, request QueryRequest<TData,TVariables>, response QueryResponse<TData,TVariables>) : MarkQueryResult<DataValue.Complete<TData>|DataValue.Streaming<TData>,ExtensionsWithStreamInfo> from class QueryInfo.QueryInfo",
+  "hunks": [
+   "D 169-169: src/core/QueryInfo.ts @@ -169,1 +170,1 @@ parent a0c19a52",
+   "A 170-170: src/core/QueryInfo.ts @@ -169,1 +170,1 @@ parent a0c19a52"
+  ]
+ },
+ {
+  "type": "change_parameter_type",
+  "description": "Change Parameter Type response : GraphQLResponse<TData> to response : QueryResponse<TData,any> in method private getIncrementalInfo(result MarkQueryResult<any,ExtensionsWithStreamInfo>, response QueryResponse<TData,any>, isNetworkOnly {boolean}) from class QueryInfo.QueryInfo",
+  "hunks": [
+   "D 354-354: src/core/QueryInfo.ts @@ -354,1 +355,1 @@ parent a0c19a52",
+   "A 355-355: src/core/QueryInfo.ts @@ -354,1 +355,1 @@ parent a0c19a52"
+  ]
+ },
+ {
+  "type": "change_parameter_type",
+  "description": "Change Parameter Type response : GraphQLResponse<TData> to response : MutationResponse<TData,TVariables,TCache> in method public markMutationResult(request MutationRequest<TData,TVariables,TCache>, response MutationResponse<TData,TVariables,TCache>, incoming ApolloLink.Result<TData>, cache {TCache;string}, removeOptimistic {TCache;string}) : Promise<FormattedExecutionResult<DataValue.Complete<TData>|DataValue.Streaming<TData>,ExtensionsWithStreamInfo>> from class QueryInfo.QueryInfo",
+  "hunks": [
+   "D 409-409: src/core/QueryInfo.ts @@ -409,1 +410,1 @@ parent a0c19a52",
+   "A 410-410: src/core/QueryInfo.ts @@ -409,1 +410,1 @@ parent a0c19a52"
+  ]
+ },
+ {
+  "type": "change_parameter_type",
+  "description": "Change Parameter Type response : GraphQLResponse<TData> to response : MutationResponse<TData,TVariables,TCache> in method public markMutationOptimistic(request MutationRequest<TData,TVariables,TCache>, response MutationResponse<TData,TVariables,TCache>) from class QueryInfo.QueryInfo",
+  "hunks": [
+   "D 615-615: src/core/QueryInfo.ts @@ -615,1 +616,1 @@ parent a0c19a52",
+   "A 616-616: src/core/QueryInfo.ts @@ -615,1 +616,1 @@ parent a0c19a52"
+  ]
+ },
+ {
+  "type": "change_attribute_type",
+  "description": "Change Attribute Type request : GraphQLRequest to request : MutationRequest<TData,TVariables,TCache> in class MutationResponse.MutationResponse",
+  "hunks": [
+   "D 23-23: src/core/MutationResponse.ts @@ -23,7 +33,5 @@ parent a0c19a52",
+   "D 23-23: src/core/QueryResponse.ts @@ -23,7 +24,5 @@ parent a0c19a52",
+   "A 33-33: src/core/MutationResponse.ts @@ -23,7 +33,5 @@ parent a0c19a52"
+  ]
+ },
+ {
+  "type": "merge_variable",
+  "description": "Merge Variable [incrementalHandler : Incremental.Handler, request : GraphQLRequest] to options : MutationResponse.Options<TData,TVariables,TCache> in method public constructor(options MutationResponse.Options<TData,TVariables,TCache>) from class MutationResponse.MutationResponse",
+  "hunks": [
+   "D 23-23: src/core/MutationResponse.ts @@ -23,7 +33,5 @@ parent a0c19a52",
+   "D 23-23: src/core/QueryResponse.ts @@ -23,7 +24,5 @@ parent a0c19a52",
+   "D 25-30: src/core/MutationResponse.ts @@ -23,7 +33,5 @@ parent a0c19a52",
+   "D 25-30: src/core/QueryResponse.ts @@ -23,7 +24,5 @@ parent a0c19a52",
+   "A 35-35: src/core/MutationResponse.ts @@ -23,7 +33,5 @@ parent a0c19a52",
+   "A 35-38: src/core/MutationResponse.ts @@ -23,7 +33,5 @@ parent a0c19a52"
+  ]
+ },
+ {
+  "type": "change_parameter_type",
+  "description": "Change Parameter Type options : GraphQLResponse.Options to options : MutationResponse.Options<TData,TVariables,TCache> in method public constructor(options MutationResponse.Options<TData,TVariables,TCache>) from class MutationResponse.MutationResponse",
+  "hunks": [
+   "D 25-25: src/core/MutationResponse.ts @@ -23,7 +33,5 @@ parent a0c19a52",
+   "D 25-25: src/core/QueryResponse.ts @@ -23,7 +24,5 @@ parent a0c19a52",
+   "A 35-35: src/core/MutationResponse.ts @@ -23,7 +33,5 @@ parent a0c19a52"
+  ]
+ },
+ {
+  "type": "move_and_rename_class",
+  "description": "Move And Rename Class GraphQLResponse.GraphQLResponse moved and renamed to MutationResponse.MutationResponse",
+  "hunks": [
+   "D 17-61: src/core/MutationResponse.ts @@ -17,1 +23,5 @@ parent a0c19a52",
+   "D 17-61: src/core/MutationResponse.ts @@ -23,7 +33,5 @@ parent a0c19a52",
+   "D 17-61: src/core/MutationResponse.ts @@ -36,8 +43,0 @@ parent a0c19a52",
+   "D 17-61: src/core/QueryResponse.ts @@ -17,1 +18,1 @@ parent a0c19a52",
+   "D 17-61: src/core/QueryResponse.ts @@ -23,7 +24,5 @@ parent a0c19a52",
+   "A 23-61: src/core/MutationResponse.ts @@ -17,1 +23,5 @@ parent a0c19a52",
+   "A 23-61: src/core/MutationResponse.ts @@ -23,7 +33,5 @@ parent a0c19a52",
+   "A 23-61: src/core/MutationResponse.ts @@ -36,8 +43,0 @@ parent a0c19a52"
+  ]
+ },
+ {
+  "type": "move_method",
+  "description": "Move Method public pending() from class GraphQLResponse.GraphQLResponse to public pending() from class QueryResponse.QueryResponse",
+  "hunks": [
+   "D 36-38: src/core/MutationResponse.ts @@ -36,8 +43,0 @@ parent a0c19a52"
+  ]
+ },
+ {
+  "type": "move_method",
+  "description": "Move Method public getPendingType(id string) from class GraphQLResponse.GraphQLResponse to public getPendingType(id string) from class QueryResponse.QueryResponse",
+  "hunks": [
+   "D 40-42: src/core/MutationResponse.ts @@ -36,8 +43,0 @@ parent a0c19a52"
+  ]
+ },
+ {
+  "type": "extract_class",
+  "description": "Extract Class QueryResponse.QueryResponse from class GraphQLResponse.GraphQLResponse",
+  "hunks": [
+   "D 17-61: src/core/MutationResponse.ts @@ -17,1 +23,5 @@ parent a0c19a52",
+   "D 17-61: src/core/MutationResponse.ts @@ -23,7 +33,5 @@ parent a0c19a52",
+   "D 17-61: src/core/MutationResponse.ts @@ -36,8 +43,0 @@ parent a0c19a52",
+   "D 17-61: src/core/QueryResponse.ts @@ -17,1 +18,1 @@ parent a0c19a52",
+   "D 17-61: src/core/QueryResponse.ts @@ -23,7 +24,5 @@ parent a0c19a52",
+   "D 36-38: src/core/MutationResponse.ts @@ -36,8 +43,0 @@ parent a0c19a52",
+   "D 40-42: src/core/MutationResponse.ts @@ -36,8 +43,0 @@ parent a0c19a52",
+   "A 23-61: src/core/MutationResponse.ts @@ -17,1 +23,5 @@ parent a0c19a52",
+   "A 23-61: src/core/MutationResponse.ts @@ -23,7 +33,5 @@ parent a0c19a52",
+   "A 23-61: src/core/MutationResponse.ts @@ -36,8 +43,0 @@ parent a0c19a52",
+   "A 18-60: src/core/QueryResponse.ts @@ -17,1 +18,1 @@ parent a0c19a52",
+   "A 18-60: src/core/QueryResponse.ts @@ -23,7 +24,5 @@ parent a0c19a52"
+  ]
+ }
+]

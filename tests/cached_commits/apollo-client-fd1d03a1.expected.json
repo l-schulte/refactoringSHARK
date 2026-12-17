@@ -1,0 +1,28 @@
+[
+ {
+  "type": "change_attribute_type",
+  "description": "Change Attribute Type handlers : Observer<T> to handlers : Inferred in class Concast.Concast",
+  "hunks": [
+   "D 162-205: src/utilities/observables/Concast.ts @@ -162,2 +159,2 @@ parent 1a7c9a0e",
+   "D 162-205: src/utilities/observables/Concast.ts @@ -170,3 +167,7 @@ parent 1a7c9a0e",
+   "A 159-206: src/utilities/observables/Concast.ts @@ -162,2 +159,2 @@ parent 1a7c9a0e",
+   "A 159-206: src/utilities/observables/Concast.ts @@ -170,3 +167,7 @@ parent 1a7c9a0e"
+  ]
+ },
+ {
+  "type": "change_parameter_type",
+  "description": "Change Parameter Type result : Inferred to result : T in method public next(result T) from class Concast.",
+  "hunks": [
+   "D 163-163: src/utilities/observables/Concast.ts @@ -162,2 +159,2 @@ parent 1a7c9a0e",
+   "A 160-160: src/utilities/observables/Concast.ts @@ -162,2 +159,2 @@ parent 1a7c9a0e"
+  ]
+ },
+ {
+  "type": "change_parameter_type",
+  "description": "Change Parameter Type error : Inferred to error : any in method public error(error any) from class Concast.",
+  "hunks": [
+   "D 170-170: src/utilities/observables/Concast.ts @@ -170,3 +167,7 @@ parent 1a7c9a0e",
+   "A 167-167: src/utilities/observables/Concast.ts @@ -170,3 +167,7 @@ parent 1a7c9a0e"
+  ]
+ }
+]

@@ -1,0 +1,15 @@
+[
+ {
+  "type": "move_class",
+  "description": "Move Class defer20220824.test.__module__ moved to defer.test.__module__",
+  "hunks": [
+   "D 1-1073: src/incremental/handlers/__tests__/defer20220824/defer.test.ts @@ -38,1 +38,1 @@ parent 2b336ce9",
+   "A 1-1073: src/incremental/handlers/__tests__/defer20220824/defer.test.ts @@ -38,1 +38,1 @@ parent 2b336ce9"
+  ]
+ },
+ {
+  "type": "move_class",
+  "description": "Move Class defer20220824.test.hero moved to defer.test.hero",
+  "hunks": []
+ }
+]

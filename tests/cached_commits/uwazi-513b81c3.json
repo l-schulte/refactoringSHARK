@@ -1,0 +1,149 @@
+{
+ "description": "Hunk that ends directly before a location, renamed file",
+ "url": "https://github.com/huridocs/uwazi.git",
+ "revision": "513b81c34f4b9092db2a806fc578038d82854be3",
+ "parents": [
+  "fa954c30358d29823ec08774d88b1c98129b4798"
+ ],
+ "file_actions": [
+  {
+   "path": "app/api/api.js",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "fa954c30358d29823ec08774d88b1c98129b4798",
+   "hunks": [
+    [
+     18,
+     1,
+     18,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "app/api/core/infrastructure/express/template/TemplateMutationController.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "fa954c30358d29823ec08774d88b1c98129b4798",
+   "hunks": [
+    [
+     5,
+     2,
+     5,
+     2
+    ]
+   ]
+  },
+  {
+   "path": "app/api/core/infrastructure/express/template/routes.ts",
+   "old_path": "app/api/core/infrastructure/express/template/Routes.ts",
+   "mode": "R",
+   "parent_revision_hash": "fa954c30358d29823ec08774d88b1c98129b4798",
+   "hunks": []
+  },
+  {
+   "path": "app/api/core/infrastructure/express/template/specs/routes.spec.ts",
+   "old_path": "app/api/core/infrastructure/express/template/specs/Routes.spec.ts",
+   "mode": "R",
+   "parent_revision_hash": "fa954c30358d29823ec08774d88b1c98129b4798",
+   "hunks": [
+    [
+     7,
+     3,
+     7,
+     3
+    ],
+    [
+     25,
+     5,
+     25,
+     1
+    ],
+    [
+     73,
+     23,
+     69,
+     41
+    ],
+    [
+     98,
+     4,
+     112,
+     31
+    ],
+    [
+     274,
+     0,
+     316,
+     67
+    ]
+   ]
+  },
+  {
+   "path": "app/api/core/infrastructure/express/template/specs/routesFixtures.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "fa954c30358d29823ec08774d88b1c98129b4798",
+   "hunks": [
+    [
+     57,
+     5,
+     57,
+     1
+    ],
+    [
+     75,
+     13,
+     71,
+     5
+    ]
+   ]
+  }
+ ],
+ "refactorings": [
+  {
+   "type": "Move Class",
+   "description": "Move Class Routes.spec.__module__ moved to routes.spec.__module__",
+   "leftSideLocations": [
+    {
+     "filePath": "app/api/core/infrastructure/express/template/specs/Routes.spec.ts",
+     "startLine": 1,
+     "endLine": 274,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "app/api/core/infrastructure/express/template/specs/routes.spec.ts",
+     "startLine": 1,
+     "endLine": 315,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Move Class",
+   "description": "Move Class Routes.__module__ moved to routes.__module__",
+   "leftSideLocations": [
+    {
+     "filePath": "app/api/core/infrastructure/express/template/Routes.ts",
+     "startLine": 1,
+     "endLine": 21,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "app/api/core/infrastructure/express/template/routes.ts",
+     "startLine": 1,
+     "endLine": 21,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ]
+  }
+ ]
+}

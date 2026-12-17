@@ -21,6 +21,13 @@ The tests use `mongomock`. The RefactoringMiner integration test also needs `REF
 REFACTORMINER_HOME=/opt/refactoringminer python -m unittest discover -v
 ```
 
+### Cached commits
+`tests/cached_commits` holds real commits of open source projects: the file actions and hunks vcsSHARK stores for them, the refactorings RefactoringMiner reports (`NAME.json`), and the hunk links refactoringSHARK must store (`NAME.expected.json`). `tests/test_cached_commits.py` replays them without git, Java or MongoDB. To add a commit:
+
+1. Run `RefactoringMiner -c REPO HASH -json RM.json`.
+2. Run `python tests/record_commit.py` where vcsSHARK is installed, e.g. in its container (`--help` lists the arguments).
+3. Run `python -m tests.test_cached_commits NAME`, check the links against `git diff -U0 --inter-hunk-context=1 -M PARENT HASH` (`PARENT` is the first parent), and save them as `NAME.expected.json`.
+
 ## Build smartSHARK plugin bundle for serverSHARK
 `build_plugin.sh` bundles the plugin with our patched `swc4j-2.3.0.jar` (fixes in the swc ECMAScript parser; default path `../tools/RefactoringMiner_fork/libs/`, override with `SWC4J_JAR`), its licenses and a notice of the modification with links to the patched sources (`third_party/swc4j/`), and records the RefactoringMiner release and the jar's SHA-256 in `refactoringminer/VERSION`. RefactoringMiner itself is not bundled: `refactoringSHARK.def` downloads the release set in `RM_VERSION`, checks it against `RM_SHA256`, and replaces its swc4j jars with the patched one.
 ```bash

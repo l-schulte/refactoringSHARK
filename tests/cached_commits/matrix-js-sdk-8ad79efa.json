@@ -1,0 +1,180 @@
+{
+ "description": "Modified and renamed files",
+ "url": "https://github.com/matrix-org/matrix-js-sdk.git",
+ "revision": "8ad79efa4eeaacedb5d80637dba945ddfb81592d",
+ "parents": [
+  "c1b9e0f50bcb163143ed315693818c0669636720"
+ ],
+ "file_actions": [
+  {
+   "path": "package.json",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "c1b9e0f50bcb163143ed315693818c0669636720",
+   "hunks": [
+    [
+     133,
+     1,
+     133,
+     2
+    ]
+   ]
+  },
+  {
+   "path": "spec/unit/matrixrtc/RTCEncrytionManager.spec.ts",
+   "old_path": "spec/unit/matrixrtc/BasicEncrytionManager.spec.ts",
+   "mode": "R",
+   "parent_revision_hash": "c1b9e0f50bcb163143ed315693818c0669636720",
+   "hunks": [
+    [
+     19,
+     1,
+     19,
+     1
+    ],
+    [
+     26,
+     3,
+     26,
+     3
+    ],
+    [
+     54,
+     1,
+     54,
+     1
+    ],
+    [
+     297,
+     1,
+     297,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "src/matrixrtc/MatrixRTCSession.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "c1b9e0f50bcb163143ed315693818c0669636720",
+   "hunks": [
+    [
+     34,
+     1,
+     34,
+     1
+    ],
+    [
+     413,
+     1,
+     413,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "src/matrixrtc/RTCEncryptionManager.ts",
+   "old_path": "src/matrixrtc/BasicEncryptionManager.ts",
+   "mode": "R",
+   "parent_revision_hash": "c1b9e0f50bcb163143ed315693818c0669636720",
+   "hunks": [
+    [
+     36,
+     3,
+     36,
+     10
+    ]
+   ]
+  }
+ ],
+ "refactorings": [
+  {
+   "type": "Move Class",
+   "description": "Move Class BasicEncryptionManager.__module__ moved to RTCEncryptionManager.__module__",
+   "leftSideLocations": [
+    {
+     "filePath": "src/matrixrtc/BasicEncryptionManager.ts",
+     "startLine": 17,
+     "endLine": 287,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/matrixrtc/RTCEncryptionManager.ts",
+     "startLine": 17,
+     "endLine": 294,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Move Class",
+   "description": "Move Class BasicEncrytionManager.spec.__module__ moved to RTCEncrytionManager.spec.__module__",
+   "leftSideLocations": [
+    {
+     "filePath": "spec/unit/matrixrtc/BasicEncrytionManager.spec.ts",
+     "startLine": 17,
+     "endLine": 497,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "spec/unit/matrixrtc/RTCEncrytionManager.spec.ts",
+     "startLine": 17,
+     "endLine": 497,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Move Class",
+   "description": "Move Class BasicEncryptionManager.OutboundEncryptionSession moved to RTCEncryptionManager.OutboundEncryptionSession",
+   "leftSideLocations": [
+    {
+     "filePath": "src/matrixrtc/BasicEncryptionManager.ts",
+     "startLine": 27,
+     "endLine": 33,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/matrixrtc/RTCEncryptionManager.ts",
+     "startLine": 27,
+     "endLine": 33,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Move And Rename Class",
+   "description": "Move And Rename Class BasicEncryptionManager.BasicEncryptionManager moved and renamed to RTCEncryptionManager.RTCEncryptionManager",
+   "leftSideLocations": [
+    {
+     "filePath": "src/matrixrtc/BasicEncryptionManager.ts",
+     "startLine": 38,
+     "endLine": 287,
+     "startColumn": 8,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/matrixrtc/RTCEncryptionManager.ts",
+     "startLine": 45,
+     "endLine": 294,
+     "startColumn": 8,
+     "endColumn": 0
+    }
+   ]
+  }
+ ]
+}

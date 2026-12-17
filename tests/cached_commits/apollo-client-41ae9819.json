@@ -1,0 +1,70 @@
+{
+ "description": "Renamed file: the left side is reported under the old path",
+ "url": "https://github.com/apollographql/apollo-client.git",
+ "revision": "41ae9819335438091936e60db2e467416ca9df79",
+ "parents": [
+  "2b336ce9f11758b5512e0eea841c8f2214db65fe"
+ ],
+ "file_actions": [
+  {
+   "path": "src/incremental/handlers/__tests__/defer20220824/defer.test.ts",
+   "old_path": "src/incremental/handlers/__tests__/defer20220824.test.ts",
+   "mode": "R",
+   "parent_revision_hash": "2b336ce9f11758b5512e0eea841c8f2214db65fe",
+   "hunks": [
+    [
+     38,
+     1,
+     38,
+     1
+    ]
+   ]
+  }
+ ],
+ "refactorings": [
+  {
+   "type": "Move Class",
+   "description": "Move Class defer20220824.test.__module__ moved to defer.test.__module__",
+   "leftSideLocations": [
+    {
+     "filePath": "src/incremental/handlers/__tests__/defer20220824.test.ts",
+     "startLine": 1,
+     "endLine": 1073,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/incremental/handlers/__tests__/defer20220824/defer.test.ts",
+     "startLine": 1,
+     "endLine": 1073,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Move Class",
+   "description": "Move Class defer20220824.test.hero moved to defer.test.hero",
+   "leftSideLocations": [
+    {
+     "filePath": "src/incremental/handlers/__tests__/defer20220824.test.ts",
+     "startLine": 90,
+     "endLine": 90,
+     "startColumn": 14,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/incremental/handlers/__tests__/defer20220824/defer.test.ts",
+     "startLine": 90,
+     "endLine": 90,
+     "startColumn": 14,
+     "endColumn": 0
+    }
+   ]
+  }
+ ]
+}

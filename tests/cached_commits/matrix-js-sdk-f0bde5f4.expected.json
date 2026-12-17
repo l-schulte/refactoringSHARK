@@ -1,0 +1,49 @@
+[
+ {
+  "type": "extract_variable",
+  "description": "Extract Variable viaServers : Inferred in method public knockRoom(roomIdOrAlias string, opts KnockRoomOpts) : Promise<{string}> from class client.MatrixClient",
+  "hunks": [
+   "D 2442-2442: src/client.ts @@ -2441,3 +2441,5 @@ parent b4aed2c7",
+   "D 2443-2443: src/client.ts @@ -2441,3 +2441,5 @@ parent b4aed2c7",
+   "A 2442-2442: src/client.ts @@ -2441,3 +2441,5 @@ parent b4aed2c7",
+   "A 2444-2444: src/client.ts @@ -2441,3 +2441,5 @@ parent b4aed2c7",
+   "A 2445-2445: src/client.ts @@ -2441,3 +2441,5 @@ parent b4aed2c7"
+  ]
+ },
+ {
+  "type": "change_attribute_type",
+  "description": "Change Attribute Type stickyEventTimer : NodeJS.Timeout to stickyEventTimer : ReturnType<typeof setTimeout> in class room-sticky-events.RoomStickyEventsStore",
+  "hunks": [
+   "D 35-35: src/models/room-sticky-events.ts @@ -35,1 +35,1 @@ parent b4aed2c7",
+   "A 35-35: src/models/room-sticky-events.ts @@ -35,1 +35,1 @@ parent b4aed2c7"
+  ]
+ },
+ {
+  "type": "change_attribute_type",
+  "description": "Change Attribute Type _stickyEvents : IStickyEvent|IStickyStateEvent to _stickyEvents : {IStickyEvent|IStickyStateEvent;number} in class sync-accumulator.IRoom",
+  "hunks": [
+   "D 218-218: src/sync-accumulator.ts @@ -218,1 +218,8 @@ parent b4aed2c7",
+   "A 218-218: src/sync-accumulator.ts @@ -218,1 +218,8 @@ parent b4aed2c7"
+  ]
+ },
+ {
+  "type": "rename_parameter",
+  "description": "Rename Parameter ev : Inferred to event : Inferred in method private accumulateJoinState(roomId string, data IJoinedRoom, fromDatabase Inferred) : void from class sync-accumulator.SyncAccumulator",
+  "hunks": [
+   "D 562-562: src/sync-accumulator.ts @@ -561,9 +569,1 @@ parent b4aed2c7",
+   "D 564-564: src/sync-accumulator.ts @@ -561,9 +569,1 @@ parent b4aed2c7",
+   "D 566-566: src/sync-accumulator.ts @@ -561,9 +569,1 @@ parent b4aed2c7",
+   "A 575-575: src/sync-accumulator.ts @@ -574,1 +574,12 @@ parent b4aed2c7",
+   "A 577-577: src/sync-accumulator.ts @@ -574,1 +574,12 @@ parent b4aed2c7",
+   "A 579-579: src/sync-accumulator.ts @@ -574,1 +574,12 @@ parent b4aed2c7"
+  ]
+ },
+ {
+  "type": "rename_variable",
+  "description": "Rename Variable sanitisedOriginTs : Inferred to createdTs : Inferred in method private accumulateJoinState(roomId string, data IJoinedRoom, fromDatabase Inferred) : void from class sync-accumulator.SyncAccumulator",
+  "hunks": [
+   "D 566-566: src/sync-accumulator.ts @@ -561,9 +569,1 @@ parent b4aed2c7",
+   "A 579-579: src/sync-accumulator.ts @@ -574,1 +574,12 @@ parent b4aed2c7"
+  ]
+ }
+]

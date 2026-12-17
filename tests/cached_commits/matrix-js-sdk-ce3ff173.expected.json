@@ -1,0 +1,26 @@
+[
+ {
+  "type": "rename_parameter",
+  "description": "Rename Parameter room : Pick<Room,'getLiveTimeline'|'roomId'|'getVersion'|'hasMembershipState'> to roomSubset : Pick<Room,'getLiveTimeline'|'roomId'|'getVersion'|'hasMembershipState'> in method public constructor(client Pick<MatrixClient,'getUserId'|'getDeviceId'|'sendStateEvent'|'_unstable_sendDelayedStateEvent'|'_unstable_updateDelayedEvent'|'sendEvent'|'cancelPendingEvent'>, roomSubset Pick<Room,'getLiveTimeline'|'roomId'|'getVersion'|'hasMembershipState'>, memberships CallMembership[]) from class MatrixRTCSession.MatrixRTCSession",
+  "hunks": [
+   "D 279-279: src/matrixrtc/MatrixRTCSession.ts @@ -279,1 +290,1 @@ parent fbb2a706",
+   "A 290-290: src/matrixrtc/MatrixRTCSession.ts @@ -279,1 +290,1 @@ parent fbb2a706"
+  ]
+ },
+ {
+  "type": "rename_attribute",
+  "description": "Rename Attribute room : Pick<Room,'getLiveTimeline'|'roomId'|'getVersion'|'hasMembershipState'> to roomSubset : Pick<Room,'getLiveTimeline'|'roomId'|'getVersion'|'hasMembershipState'> in class MatrixRTCSession.MatrixRTCSession",
+  "hunks": [
+   "D 279-279: src/matrixrtc/MatrixRTCSession.ts @@ -279,1 +290,1 @@ parent fbb2a706",
+   "A 290-290: src/matrixrtc/MatrixRTCSession.ts @@ -279,1 +290,1 @@ parent fbb2a706"
+  ]
+ },
+ {
+  "type": "change_attribute_access_modifier",
+  "description": "Change Attribute Access Modifier public to private in attribute private roomSubset : Pick<Room,'getLiveTimeline'|'roomId'|'getVersion'|'hasMembershipState'> from class MatrixRTCSession.MatrixRTCSession",
+  "hunks": [
+   "D 279-279: src/matrixrtc/MatrixRTCSession.ts @@ -279,1 +290,1 @@ parent fbb2a706",
+   "A 290-290: src/matrixrtc/MatrixRTCSession.ts @@ -279,1 +290,1 @@ parent fbb2a706"
+  ]
+ }
+]

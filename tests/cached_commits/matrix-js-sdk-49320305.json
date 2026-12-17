@@ -1,0 +1,457 @@
+{
+ "description": "Split file stored as a rename and a copy",
+ "url": "https://github.com/matrix-org/matrix-js-sdk.git",
+ "revision": "493203050a3809bbe36b927cced578d44e1a8a17",
+ "parents": [
+  "41782c4593b4f09c7261eb9d73f5930717cf9559"
+ ],
+ "file_actions": [
+  {
+   "path": "spec/unit/rendezvous/ecdhv1.spec.ts",
+   "old_path": "spec/unit/rendezvous/ecdh.spec.ts",
+   "mode": "R",
+   "parent_revision_hash": "41782c4593b4f09c7261eb9d73f5930717cf9559",
+   "hunks": []
+  },
+  {
+   "path": "spec/unit/rendezvous/ecdhv2.spec.ts",
+   "old_path": "spec/unit/rendezvous/ecdh.spec.ts",
+   "mode": "C",
+   "parent_revision_hash": "41782c4593b4f09c7261eb9d73f5930717cf9559",
+   "hunks": [
+    [
+     19,
+     1,
+     19,
+     1
+    ],
+    [
+     27,
+     1,
+     27,
+     1
+    ],
+    [
+     40,
+     3,
+     40,
+     3
+    ],
+    [
+     65,
+     3,
+     65,
+     3
+    ],
+    [
+     90,
+     3,
+     90,
+     3
+    ],
+    [
+     112,
+     3,
+     112,
+     3
+    ],
+    [
+     138,
+     3,
+     138,
+     3
+    ],
+    [
+     162,
+     1,
+     162,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "spec/unit/rendezvous/rendezvous.spec.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "41782c4593b4f09c7261eb9d73f5930717cf9559",
+   "hunks": [
+    [
+     22,
+     3,
+     22,
+     3
+    ],
+    [
+     129,
+     1,
+     129,
+     1
+    ],
+    [
+     146,
+     1,
+     146,
+     1
+    ],
+    [
+     184,
+     1,
+     184,
+     1
+    ],
+    [
+     188,
+     1,
+     188,
+     1
+    ],
+    [
+     196,
+     1,
+     196,
+     1
+    ],
+    [
+     238,
+     1,
+     238,
+     1
+    ],
+    [
+     242,
+     1,
+     242,
+     1
+    ],
+    [
+     250,
+     1,
+     250,
+     1
+    ],
+    [
+     296,
+     1,
+     296,
+     1
+    ],
+    [
+     300,
+     1,
+     300,
+     1
+    ],
+    [
+     308,
+     1,
+     308,
+     1
+    ],
+    [
+     354,
+     1,
+     354,
+     1
+    ],
+    [
+     358,
+     1,
+     358,
+     1
+    ],
+    [
+     366,
+     1,
+     366,
+     1
+    ],
+    [
+     414,
+     1,
+     414,
+     1
+    ],
+    [
+     418,
+     1,
+     418,
+     1
+    ],
+    [
+     426,
+     1,
+     426,
+     1
+    ],
+    [
+     488,
+     1,
+     488,
+     1
+    ],
+    [
+     492,
+     1,
+     492,
+     1
+    ],
+    [
+     500,
+     1,
+     500,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "src/rendezvous/channels/MSC3903ECDHv1RendezvousChannel.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "41782c4593b4f09c7261eb9d73f5930717cf9559",
+   "hunks": [
+    [
+     32,
+     2,
+     32,
+     6
+    ],
+    [
+     37,
+     0,
+     42,
+     3
+    ],
+    [
+     46,
+     12,
+     52,
+     0
+    ],
+    [
+     71,
+     0,
+     67,
+     2
+    ]
+   ]
+  },
+  {
+   "path": "src/rendezvous/channels/MSC3903ECDHv2RendezvousChannel.ts",
+   "old_path": "src/rendezvous/channels/MSC3903ECDHv1RendezvousChannel.ts",
+   "mode": "C",
+   "parent_revision_hash": "41782c4593b4f09c7261eb9d73f5930717cf9559",
+   "hunks": [
+    [
+     2,
+     1,
+     2,
+     1
+    ],
+    [
+     28,
+     1,
+     28,
+     1
+    ],
+    [
+     32,
+     4,
+     32,
+     5
+    ],
+    [
+     38,
+     1,
+     39,
+     1
+    ],
+    [
+     41,
+     1,
+     42,
+     1
+    ],
+    [
+     49,
+     1,
+     50,
+     1
+    ],
+    [
+     73,
+     1,
+     74,
+     1
+    ],
+    [
+     88,
+     1,
+     89,
+     1
+    ],
+    [
+     93,
+     6,
+     94,
+     6
+    ],
+    [
+     126,
+     1,
+     127,
+     1
+    ],
+    [
+     137,
+     2,
+     138,
+     2
+    ],
+    [
+     144,
+     1,
+     145,
+     1
+    ],
+    [
+     148,
+     3,
+     149,
+     3
+    ],
+    [
+     184,
+     2,
+     185,
+     2
+    ]
+   ]
+  },
+  {
+   "path": "src/rendezvous/channels/index.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "41782c4593b4f09c7261eb9d73f5930717cf9559",
+   "hunks": [
+    [
+     17,
+     0,
+     18,
+     1
+    ]
+   ]
+  }
+ ],
+ "refactorings": [
+  {
+   "type": "Move Class",
+   "description": "Move Class MSC3903ECDHv1RendezvousChannel.EncryptedPayload moved to MSC3903ECDHv2RendezvousChannel.EncryptedPayload",
+   "leftSideLocations": [
+    {
+     "filePath": "src/rendezvous/channels/MSC3903ECDHv1RendezvousChannel.ts",
+     "startLine": 53,
+     "endLine": 56,
+     "startColumn": 8,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/rendezvous/channels/MSC3903ECDHv2RendezvousChannel.ts",
+     "startLine": 54,
+     "endLine": 57,
+     "startColumn": 8,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Move Class",
+   "description": "Move Class MSC3903ECDHv1RendezvousChannel.PlainTextPayload moved to MSC3903ECDHv2RendezvousChannel.PlainTextPayload",
+   "leftSideLocations": [
+    {
+     "filePath": "src/rendezvous/channels/MSC3903ECDHv1RendezvousChannel.ts",
+     "startLine": 48,
+     "endLine": 51,
+     "startColumn": 8,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/rendezvous/channels/MSC3903ECDHv2RendezvousChannel.ts",
+     "startLine": 49,
+     "endLine": 52,
+     "startColumn": 8,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Attribute Type",
+   "description": "Change Attribute Type algorithm : typeof ECDH_V1.name|typeof ECDH_V1.altName to algorithm : typeof ECDH_V2.name|typeof ECDH_V2.altName|typeof ECDH_V1.name|typeof ECDH_V1.altName in class MSC3903ECDHv2RendezvousChannel.PlainTextPayload",
+   "leftSideLocations": [
+    {
+     "filePath": "src/rendezvous/channels/MSC3903ECDHv1RendezvousChannel.ts",
+     "startLine": 49,
+     "endLine": 49,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/rendezvous/channels/MSC3903ECDHv2RendezvousChannel.ts",
+     "startLine": 50,
+     "endLine": 50,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Move Type Alias",
+   "description": "Move Type Alias MSC3903ECDHv1RendezvousChannel.MSC3903ECDHPayload moved to MSC3903ECDHv2RendezvousChannel.MSC3903ECDHPayload",
+   "leftSideLocations": [
+    {
+     "filePath": "src/rendezvous/channels/MSC3903ECDHv1RendezvousChannel.ts",
+     "startLine": 46,
+     "endLine": 46,
+     "startColumn": 8,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/rendezvous/channels/MSC3903ECDHv2RendezvousChannel.ts",
+     "startLine": 47,
+     "endLine": 47,
+     "startColumn": 8,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Move Class",
+   "description": "Move Class ecdh.spec.__module__ moved to ecdhv1.spec.__module__",
+   "leftSideLocations": [
+    {
+     "filePath": "spec/unit/rendezvous/ecdh.spec.ts",
+     "startLine": 17,
+     "endLine": 172,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "spec/unit/rendezvous/ecdhv1.spec.ts",
+     "startLine": 17,
+     "endLine": 172,
+     "startColumn": 1,
+     "endColumn": 0
+    }
+   ]
+  }
+ ]
+}

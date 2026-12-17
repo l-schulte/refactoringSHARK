@@ -1,0 +1,584 @@
+{
+ "description": "Hunks that end directly before a location, deleted and renamed files",
+ "url": "https://github.com/sequelize/sequelize.git",
+ "revision": "605150e2379f8b141f7b3353c44ac12d348d0883",
+ "parents": [
+  "40ed9e152245df4152edc2ee9a1483703ade0c9e"
+ ],
+ "file_actions": [
+  {
+   "path": "packages/core/src/model-manager.d.ts",
+   "old_path": null,
+   "mode": "D",
+   "parent_revision_hash": "40ed9e152245df4152edc2ee9a1483703ade0c9e",
+   "hunks": [
+    [
+     1,
+     24,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "path": "packages/core/src/model-manager.ts",
+   "old_path": "packages/core/src/model-manager.js",
+   "mode": "R",
+   "parent_revision_hash": "40ed9e152245df4152edc2ee9a1483703ade0c9e",
+   "hunks": [
+    [
+     4,
+     2,
+     4,
+     4
+    ],
+    [
+     8,
+     3,
+     10,
+     6
+    ],
+    [
+     13,
+     3,
+     18,
+     3
+    ],
+    [
+     20,
+     4,
+     25,
+     6
+    ],
+    [
+     26,
+     1,
+     33,
+     1
+    ],
+    [
+     30,
+     1,
+     37,
+     3
+    ],
+    [
+     34,
+     1,
+     43,
+     1
+    ],
+    [
+     38,
+     1,
+     47,
+     1
+    ],
+    [
+     49,
+     1,
+     58,
+     1
+    ],
+    [
+     53,
+     1,
+     62,
+     1
+    ],
+    [
+     65,
+     1,
+     74,
+     1
+    ],
+    [
+     81,
+     2,
+     90,
+     5
+    ],
+    [
+     90,
+     1,
+     102,
+     1
+    ],
+    [
+     100,
+     2,
+     112,
+     3
+    ],
+    [
+     106,
+     1,
+     119,
+     4
+    ]
+   ]
+  }
+ ],
+ "refactorings": [
+  {
+   "type": "Change Attribute Type",
+   "description": "Change Attribute Type models : Inferred to models : ModelStatic[] in class model-manager.ModelManager",
+   "leftSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 9,
+     "endLine": 9,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 11,
+     "endLine": 11,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Attribute Type",
+   "description": "Change Attribute Type sequelize : Inferred to sequelize : Sequelize in class model-manager.ModelManager",
+   "leftSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 10,
+     "endLine": 10,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 10,
+     "endLine": 10,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Attribute Access Modifier",
+   "description": "Change Attribute Access Modifier public to private in attribute private sequelize : Sequelize from class model-manager.ModelManager",
+   "leftSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 10,
+     "endLine": 10,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 10,
+     "endLine": 10,
+     "startColumn": 3,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Parameter Type",
+   "description": "Change Parameter Type sequelize : Inferred to sequelize : Sequelize in method public constructor(sequelize Sequelize) from class model-manager.ModelManager",
+   "leftSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 8,
+     "endLine": 8,
+     "startColumn": 15,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 10,
+     "endLine": 10,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 13,
+     "endLine": 13,
+     "startColumn": 15,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 15,
+     "endLine": 15,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Parameter Type",
+   "description": "Change Parameter Type model : Inferred to model : T in method public addModel(model T) : T from class model-manager.ModelManager",
+   "leftSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 13,
+     "endLine": 13,
+     "startColumn": 12,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 14,
+     "endLine": 14,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 17,
+     "endLine": 17,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 15,
+     "endLine": 15,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 18,
+     "endLine": 18,
+     "startColumn": 35,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 19,
+     "endLine": 19,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 22,
+     "endLine": 22,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 20,
+     "endLine": 20,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Parameter Type",
+   "description": "Change Parameter Type modelToRemove : Inferred to modelToRemove : ModelStatic in method public removeModel(modelToRemove ModelStatic) : void from class model-manager.ModelManager",
+   "leftSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 20,
+     "endLine": 20,
+     "startColumn": 15,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 21,
+     "endLine": 21,
+     "startColumn": 47,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 23,
+     "endLine": 23,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 25,
+     "endLine": 25,
+     "startColumn": 15,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 27,
+     "endLine": 27,
+     "startColumn": 16,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 30,
+     "endLine": 30,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Parameter Type",
+   "description": "Change Parameter Type modelName : Inferred to modelName : string in method public getModel(modelName string) : ModelStatic|undefined from class model-manager.ModelManager",
+   "leftSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 26,
+     "endLine": 26,
+     "startColumn": 12,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 27,
+     "endLine": 27,
+     "startColumn": 38,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 33,
+     "endLine": 33,
+     "startColumn": 12,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 34,
+     "endLine": 34,
+     "startColumn": 38,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Parameter Type",
+   "description": "Change Parameter Type callback : Inferred to callback : (ModelStatic) -> boolean in method public findModel(callback (ModelStatic) -> boolean) : ModelStatic|undefined from class model-manager.ModelManager",
+   "leftSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 30,
+     "endLine": 30,
+     "startColumn": 13,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 31,
+     "endLine": 31,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 38,
+     "endLine": 38,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 40,
+     "endLine": 40,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Parameter Type",
+   "description": "Change Parameter Type targetModel : Inferred to targetModel : ModelStatic in method public hasModel(targetModel ModelStatic) : boolean from class model-manager.ModelManager",
+   "leftSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 34,
+     "endLine": 34,
+     "startColumn": 12,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 35,
+     "endLine": 35,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 43,
+     "endLine": 43,
+     "startColumn": 12,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 44,
+     "endLine": 44,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Variable Type",
+   "description": "Change Variable Type error : Inferred to error : unknown in method public getModelsTopoSortedByForeignKey() : ModelStatic[]|null from class model-manager.ModelManager",
+   "leftSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 81,
+     "endLine": 81,
+     "startColumn": 14,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 83,
+     "endLine": 83,
+     "startColumn": 9,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 82,
+     "endLine": 84,
+     "startColumn": 7,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 90,
+     "endLine": 90,
+     "startColumn": 14,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 95,
+     "endLine": 95,
+     "startColumn": 9,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 91,
+     "endLine": 96,
+     "startColumn": 7,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Parameter Type",
+   "description": "Change Parameter Type iterator : Inferred to iterator : (ModelStatic) -> void in method public forEachModel(iterator (ModelStatic) -> void, options {boolean}) from class model-manager.ModelManager",
+   "leftSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 106,
+     "endLine": 106,
+     "startColumn": 16,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 121,
+     "endLine": 121,
+     "startColumn": 7,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 120,
+     "endLine": 120,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 137,
+     "endLine": 137,
+     "startColumn": 7,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Parameter Type",
+   "description": "Change Parameter Type options : Inferred to options : {boolean} in method public forEachModel(iterator (ModelStatic) -> void, options {boolean}) from class model-manager.ModelManager",
+   "leftSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 106,
+     "endLine": 106,
+     "startColumn": 26,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 112,
+     "endLine": 114,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.js",
+     "startLine": 116,
+     "endLine": 118,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 121,
+     "endLine": 121,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 128,
+     "endLine": 130,
+     "startColumn": 5,
+     "endColumn": 0
+    },
+    {
+     "filePath": "packages/core/src/model-manager.ts",
+     "startLine": 132,
+     "endLine": 134,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ]
+  }
+ ]
+}

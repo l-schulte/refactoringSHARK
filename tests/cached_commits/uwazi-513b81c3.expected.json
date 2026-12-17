@@ -1,0 +1,21 @@
+[
+ {
+  "type": "move_class",
+  "description": "Move Class Routes.spec.__module__ moved to routes.spec.__module__",
+  "hunks": [
+   "D 1-274: app/api/core/infrastructure/express/template/specs/routes.spec.ts @@ -7,3 +7,3 @@ parent fa954c30",
+   "D 1-274: app/api/core/infrastructure/express/template/specs/routes.spec.ts @@ -25,5 +25,1 @@ parent fa954c30",
+   "D 1-274: app/api/core/infrastructure/express/template/specs/routes.spec.ts @@ -73,23 +69,41 @@ parent fa954c30",
+   "D 1-274: app/api/core/infrastructure/express/template/specs/routes.spec.ts @@ -98,4 +112,31 @@ parent fa954c30",
+   "A 1-315: app/api/core/infrastructure/express/template/specs/routes.spec.ts @@ -7,3 +7,3 @@ parent fa954c30",
+   "A 1-315: app/api/core/infrastructure/express/template/specs/routes.spec.ts @@ -25,5 +25,1 @@ parent fa954c30",
+   "A 1-315: app/api/core/infrastructure/express/template/specs/routes.spec.ts @@ -73,23 +69,41 @@ parent fa954c30",
+   "A 1-315: app/api/core/infrastructure/express/template/specs/routes.spec.ts @@ -98,4 +112,31 @@ parent fa954c30"
+  ]
+ },
+ {
+  "type": "move_class",
+  "description": "Move Class Routes.__module__ moved to routes.__module__",
+  "hunks": []
+ }
+]

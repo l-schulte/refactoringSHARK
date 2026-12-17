@@ -1,0 +1,776 @@
+{
+ "description": "Merge: only some links are lost when the second parent's hunks are used",
+ "url": "https://github.com/matrix-org/matrix-js-sdk.git",
+ "revision": "f0bde5f41475737e41b60da599daea08d5662966",
+ "parents": [
+  "b4aed2c71dc7a9072661f7d97f5c7e721ef8510e",
+  "b84a73c7cc83e7802c217da26a012e37ef6c8397"
+ ],
+ "file_actions": [
+  {
+   "path": "CHANGELOG.md",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "b4aed2c71dc7a9072661f7d97f5c7e721ef8510e",
+   "hunks": [
+    [
+     0,
+     0,
+     1,
+     12
+    ]
+   ]
+  },
+  {
+   "path": "package.json",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "b4aed2c71dc7a9072661f7d97f5c7e721ef8510e",
+   "hunks": [
+    [
+     3,
+     1,
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "spec/unit/sync-accumulator.spec.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "b4aed2c71dc7a9072661f7d97f5c7e721ef8510e",
+   "hunks": [
+    [
+     1118,
+     0,
+     1119,
+     12
+    ]
+   ]
+  },
+  {
+   "path": "src/@types/requests.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "b4aed2c71dc7a9072661f7d97f5c7e721ef8510e",
+   "hunks": [
+    [
+     36,
+     0,
+     37,
+     1
+    ],
+    [
+     73,
+     0,
+     75,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "src/client.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "b4aed2c71dc7a9072661f7d97f5c7e721ef8510e",
+   "hunks": [
+    [
+     2396,
+     2,
+     2396,
+     2
+    ],
+    [
+     2441,
+     3,
+     2441,
+     5
+    ]
+   ]
+  },
+  {
+   "path": "src/models/room-sticky-events.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "b4aed2c71dc7a9072661f7d97f5c7e721ef8510e",
+   "hunks": [
+    [
+     35,
+     1,
+     35,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "src/sync-accumulator.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "b4aed2c71dc7a9072661f7d97f5c7e721ef8510e",
+   "hunks": [
+    [
+     218,
+     1,
+     218,
+     8
+    ],
+    [
+     428,
+     0,
+     436,
+     1
+    ],
+    [
+     561,
+     9,
+     569,
+     1
+    ],
+    [
+     574,
+     1,
+     574,
+     12
+    ],
+    [
+     650,
+     1,
+     661,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "spec/unit/matrixrtc/MatrixRTCSession.spec.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "b84a73c7cc83e7802c217da26a012e37ef6c8397",
+   "hunks": [
+    [
+     17,
+     1,
+     17,
+     9
+    ],
+    [
+     21,
+     3,
+     29,
+     11
+    ],
+    [
+     50,
+     85,
+     66,
+     105
+    ],
+    [
+     151,
+     19,
+     187,
+     15
+    ],
+    [
+     186,
+     20,
+     218,
+     87
+    ]
+   ]
+  },
+  {
+   "path": "spec/unit/matrixrtc/MatrixRTCSessionManager.spec.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "b84a73c7cc83e7802c217da26a012e37ef6c8397",
+   "hunks": [
+    [
+     17,
+     1,
+     17,
+     1
+    ],
+    [
+     20,
+     1,
+     20,
+     1
+    ],
+    [
+     23,
+     97,
+     23,
+     126
+    ],
+    [
+     122,
+     28,
+     151,
+     8
+    ]
+   ]
+  },
+  {
+   "path": "spec/unit/matrixrtc/mocks.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "b84a73c7cc83e7802c217da26a012e37ef6c8397",
+   "hunks": [
+    [
+     17,
+     0,
+     18,
+     1
+    ],
+    [
+     53,
+     0,
+     55,
+     2
+    ],
+    [
+     67,
+     0,
+     71,
+     2
+    ],
+    [
+     73,
+     1,
+     78,
+     2
+    ],
+    [
+     76,
+     1,
+     82,
+     2
+    ],
+    [
+     84,
+     1,
+     91,
+     6
+    ],
+    [
+     88,
+     1,
+     100,
+     1
+    ],
+    [
+     131,
+     0,
+     144,
+     1
+    ],
+    [
+     139,
+     0,
+     153,
+     1
+    ],
+    [
+     144,
+     2,
+     158,
+     17
+    ]
+   ]
+  },
+  {
+   "path": "src/@types/event.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "b84a73c7cc83e7802c217da26a012e37ef6c8397",
+   "hunks": [
+    [
+     339,
+     0,
+     340,
+     1
+    ]
+   ]
+  },
+  {
+   "path": "src/matrixrtc/CallMembership.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "b84a73c7cc83e7802c217da26a012e37ef6c8397",
+   "hunks": [
+    [
+     95,
+     0,
+     96,
+     4
+    ]
+   ]
+  },
+  {
+   "path": "src/matrixrtc/MatrixRTCSession.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "b84a73c7cc83e7802c217da26a012e37ef6c8397",
+   "hunks": [
+    [
+     28,
+     1,
+     28,
+     1
+    ],
+    [
+     52,
+     0,
+     53,
+     2
+    ],
+    [
+     120,
+     8,
+     121,
+     0
+    ],
+    [
+     187,
+     0,
+     182,
+     7
+    ],
+    [
+     232,
+     0,
+     234,
+     5
+    ],
+    [
+     294,
+     1,
+     300,
+     1
+    ],
+    [
+     307,
+     2,
+     313,
+     8
+    ],
+    [
+     311,
+     6,
+     323,
+     25
+    ],
+    [
+     321,
+     1,
+     352,
+     2
+    ],
+    [
+     384,
+     2,
+     416,
+     10
+    ],
+    [
+     398,
+     2,
+     438,
+     3
+    ],
+    [
+     430,
+     0,
+     472,
+     1
+    ],
+    [
+     434,
+     1,
+     476,
+     2
+    ],
+    [
+     457,
+     0,
+     501,
+     2
+    ],
+    [
+     460,
+     1,
+     504,
+     0
+    ],
+    [
+     480,
+     1,
+     524,
+     3
+    ],
+    [
+     506,
+     9,
+     552,
+     17
+    ],
+    [
+     760,
+     1,
+     814,
+     1
+    ],
+    [
+     764,
+     0,
+     819,
+     18
+    ]
+   ]
+  },
+  {
+   "path": "src/matrixrtc/MatrixRTCSessionManager.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "b84a73c7cc83e7802c217da26a012e37ef6c8397",
+   "hunks": [
+    [
+     21,
+     1,
+     21,
+     1
+    ],
+    [
+     75,
+     0,
+     76,
+     1
+    ],
+    [
+     85,
+     0,
+     87,
+     1
+    ],
+    [
+     116,
+     1,
+     118,
+     7
+    ],
+    [
+     119,
+     1,
+     126,
+     0
+    ],
+    [
+     122,
+     4,
+     129,
+     14
+    ]
+   ]
+  },
+  {
+   "path": "src/matrixrtc/MembershipManager.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "b84a73c7cc83e7802c217da26a012e37ef6c8397",
+   "hunks": [
+    [
+     19,
+     1,
+     19,
+     5
+    ],
+    [
+     36,
+     0,
+     41,
+     1
+    ],
+    [
+     79,
+     0,
+     85,
+     2
+    ],
+    [
+     139,
+     0,
+     147,
+     17
+    ],
+    [
+     309,
+     9,
+     333,
+     2
+    ],
+    [
+     374,
+     1,
+     391,
+     1
+    ],
+    [
+     391,
+     3,
+     408,
+     7
+    ],
+    [
+     408,
+     0,
+     430,
+     1
+    ],
+    [
+     462,
+     0,
+     485,
+     10
+    ],
+    [
+     469,
+     10,
+     501,
+     1
+    ],
+    [
+     502,
+     1,
+     525,
+     1
+    ],
+    [
+     658,
+     8,
+     681,
+     6
+    ],
+    [
+     705,
+     7,
+     726,
+     3
+    ],
+    [
+     733,
+     2,
+     750,
+     1
+    ],
+    [
+     808,
+     1,
+     824,
+     1
+    ],
+    [
+     856,
+     1,
+     872,
+     1
+    ],
+    [
+     1000,
+     10,
+     1016,
+     50
+    ]
+   ]
+  },
+  {
+   "path": "src/models/room-sticky-events.ts",
+   "old_path": null,
+   "mode": "M",
+   "parent_revision_hash": "b84a73c7cc83e7802c217da26a012e37ef6c8397",
+   "hunks": [
+    [
+     11,
+     1,
+     11,
+     1
+    ]
+   ]
+  }
+ ],
+ "refactorings": [
+  {
+   "type": "Extract Variable",
+   "description": "Extract Variable viaServers : Inferred in method public knockRoom(roomIdOrAlias string, opts KnockRoomOpts) : Promise<{string}> from class client.MatrixClient",
+   "leftSideLocations": [
+    {
+     "filePath": "src/client.ts",
+     "startLine": 2442,
+     "endLine": 2442,
+     "startColumn": 13,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/client.ts",
+     "startLine": 2443,
+     "endLine": 2443,
+     "startColumn": 13,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/client.ts",
+     "startLine": 2442,
+     "endLine": 2442,
+     "startColumn": 19,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/client.ts",
+     "startLine": 2444,
+     "endLine": 2444,
+     "startColumn": 13,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/client.ts",
+     "startLine": 2445,
+     "endLine": 2445,
+     "startColumn": 13,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Attribute Type",
+   "description": "Change Attribute Type stickyEventTimer : NodeJS.Timeout to stickyEventTimer : ReturnType<typeof setTimeout> in class room-sticky-events.RoomStickyEventsStore",
+   "leftSideLocations": [
+    {
+     "filePath": "src/models/room-sticky-events.ts",
+     "startLine": 35,
+     "endLine": 35,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/models/room-sticky-events.ts",
+     "startLine": 35,
+     "endLine": 35,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Change Attribute Type",
+   "description": "Change Attribute Type _stickyEvents : IStickyEvent|IStickyStateEvent to _stickyEvents : {IStickyEvent|IStickyStateEvent;number} in class sync-accumulator.IRoom",
+   "leftSideLocations": [
+    {
+     "filePath": "src/sync-accumulator.ts",
+     "startLine": 218,
+     "endLine": 218,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/sync-accumulator.ts",
+     "startLine": 218,
+     "endLine": 218,
+     "startColumn": 5,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Rename Parameter",
+   "description": "Rename Parameter ev : Inferred to event : Inferred in method private accumulateJoinState(roomId string, data IJoinedRoom, fromDatabase Inferred) : void from class sync-accumulator.SyncAccumulator",
+   "leftSideLocations": [
+    {
+     "filePath": "src/sync-accumulator.ts",
+     "startLine": 562,
+     "endLine": 562,
+     "startColumn": 71,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/sync-accumulator.ts",
+     "startLine": 564,
+     "endLine": 564,
+     "startColumn": 13,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/sync-accumulator.ts",
+     "startLine": 566,
+     "endLine": 566,
+     "startColumn": 13,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/sync-accumulator.ts",
+     "startLine": 575,
+     "endLine": 575,
+     "startColumn": 49,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/sync-accumulator.ts",
+     "startLine": 577,
+     "endLine": 577,
+     "startColumn": 21,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/sync-accumulator.ts",
+     "startLine": 579,
+     "endLine": 579,
+     "startColumn": 21,
+     "endColumn": 0
+    }
+   ]
+  },
+  {
+   "type": "Rename Variable",
+   "description": "Rename Variable sanitisedOriginTs : Inferred to createdTs : Inferred in method private accumulateJoinState(roomId string, data IJoinedRoom, fromDatabase Inferred) : void from class sync-accumulator.SyncAccumulator",
+   "leftSideLocations": [
+    {
+     "filePath": "src/sync-accumulator.ts",
+     "startLine": 566,
+     "endLine": 566,
+     "startColumn": 19,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/sync-accumulator.ts",
+     "startLine": 566,
+     "endLine": 566,
+     "startColumn": 13,
+     "endColumn": 0
+    }
+   ],
+   "rightSideLocations": [
+    {
+     "filePath": "src/sync-accumulator.ts",
+     "startLine": 579,
+     "endLine": 579,
+     "startColumn": 27,
+     "endColumn": 0
+    },
+    {
+     "filePath": "src/sync-accumulator.ts",
+     "startLine": 579,
+     "endLine": 579,
+     "startColumn": 21,
+     "endColumn": 0
+    }
+   ]
+  }
+ ]
+}
