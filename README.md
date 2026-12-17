@@ -31,7 +31,7 @@ REFACTORMINER_HOME=/opt/refactoringminer python -m unittest discover -v
 3. Run `python -m tests.test_cached_commits NAME`, check the links against `git diff -U0 --inter-hunk-context=1 -M PARENT HASH` (`PARENT` is the first parent), and save them as `NAME.expected.json`.
 
 ## Build smartSHARK plugin bundle for serverSHARK
-`build_plugin.sh` bundles the plugin with our patched `swc4j-2.3.0.jar` (fixes in the swc ECMAScript parser; default path `../tools/RefactoringMiner_fork/libs/`, override with `SWC4J_JAR`), its licenses and a notice of the modification with links to the patched sources (`third_party/swc4j/`), and records the RefactoringMiner release and the jar's SHA-256 in `refactoringminer/VERSION`. RefactoringMiner itself is not bundled: `refactoringSHARK.def` downloads the release set in `RM_VERSION`, checks it against `RM_SHA256`, and replaces its swc4j jars with the patched one.
+`build_plugin.sh` bundles the plugin without RefactoringMiner. When the image is built, `install_refactoringminer.sh` downloads the RefactoringMiner release and [our patched swc4j](https://github.com/smartshark/swc4j/releases) (fixes in the swc ECMAScript parser), checks both against their SHA-256, replaces RefactoringMiner's swc4j jars with the patched one, and records both versions in `/opt/refactoringminer/VERSION`. The versions and checksums are set at the top of that script. The licenses of the patched jar and the notice of the modification are in `third_party/swc4j/`; update the notice together with the jar.
 ```bash
 cd plugin_packaging
 ./build_plugin.sh
@@ -39,7 +39,7 @@ cd plugin_packaging
 
 On the cluster, `install.sh` builds the Apptainer image `refactoringSHARK.sif` from `refactoringSHARK.def` (this needs internet access), and `execute.sh` runs a batch of revisions on a copy of the repository's `.git` in `/dev/shm`. The SLURM defaults (queue, cores, time limit, memory, batch size) are in `plugin_packaging/info.json`. The RefactoringMiner heap is set to 60 % of the job memory (`JAVA_OPTS=-XX:MaxRAMPercentage=60`).
 
-A standalone image can be built with the `Containerfile`.
+A standalone image with the same RefactoringMiner and swc4j can be built from this directory with `podman build -f Containerfile -t refactoringshark:<version> .`.
 
 ## Execution for smartSHARK
 refactoringSHARK needs a checked out repository whose commits were already collected by vcsSHARK.
@@ -56,4 +56,4 @@ Before storing, refactoringSHARK deletes the refactorings it stored earlier for 
 The hunk links follow RefactoringMiner: a location before the commit (mode `D`) is linked to all hunks that contain its lines of the old file, a location after the commit (mode `A`) to all hunks that contain its lines of the new file. If a file was split, i.e. vcsSHARK stored several renames of it or a rename and copies, its old lines are in several diffs and the location is linked to the hunks in each of them. Copies of a file that still exists are not used for the old file, because its changes are in its own file action. For merge commits, only the changes against the first parent are used, as in RefactoringMiner.
 
 ## License
-refactoringSHARK is licensed under the Apache License 2.0 (`LICENSE`). The plugin package also contains a modified build of swc4j (Apache License 2.0); see `third_party/swc4j/NOTICE`.
+refactoringSHARK is licensed under the Apache License 2.0 (`LICENSE`). The images built from it also contain a modified build of swc4j (Apache License 2.0); see `third_party/swc4j/NOTICE`.

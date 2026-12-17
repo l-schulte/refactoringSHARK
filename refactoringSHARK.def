@@ -4,14 +4,11 @@ From: python:3.12-slim-trixie
 %files
     refactoringshark /refactoringSHARK/refactoringshark
     pyproject.toml /refactoringSHARK/pyproject.toml
-    refactoringminer /opt/refactoringminer-patch
+    install_refactoringminer.sh /refactoringSHARK/install_refactoringminer.sh
+    third_party /refactoringSHARK/third_party
 
 %post
     set -eu
-    # The RefactoringMiner release, downloaded here instead of bundled with the plugin.
-    RM_VERSION=3.2.1
-    RM_SHA256=71d4cfaaea9bc4f5497d1244ebfd59d8e765341eb6652df1a8d869ab8b0d2721
-
     apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates \
         curl \
@@ -20,26 +17,9 @@ From: python:3.12-slim-trixie
         unzip \
         && rm -rf /var/lib/apt/lists/*
 
-    curl -fsSL -o /tmp/RefactoringMiner.zip \
-        "https://github.com/tsantalis/RefactoringMiner/releases/download/${RM_VERSION}/RefactoringMiner-${RM_VERSION}.zip"
-    echo "${RM_SHA256}  /tmp/RefactoringMiner.zip" | sha256sum -c -
-    unzip -q /tmp/RefactoringMiner.zip -d /tmp/rm
-    mv "/tmp/rm/RefactoringMiner-${RM_VERSION}" /opt/refactoringminer
-    rm -rf /tmp/RefactoringMiner.zip /tmp/rm
+    # RefactoringMiner and the patched swc4j are downloaded here instead of bundled with the plugin.
+    bash /refactoringSHARK/install_refactoringminer.sh
 
-    # Replace swc4j with our patched build (fixes in the bundled swc ECMAScript parser). It holds the classes and
-    # the linux-x86_64 native library, so the upstream platform jars are removed: otherwise two jars would carry
-    # the same native library and the classpath order would decide which one is loaded.
-    rm /opt/refactoringminer/lib/swc4j-*.jar
-    cp /opt/refactoringminer-patch/swc4j-2.3.0.jar /opt/refactoringminer/lib/
-    cp /opt/refactoringminer-patch/VERSION /opt/refactoringminer/VERSION
-    mkdir -p /opt/refactoringminer/licenses/swc4j
-    cp /opt/refactoringminer-patch/LICENSE-swc4j /opt/refactoringminer-patch/LICENSE-swc \
-        /opt/refactoringminer-patch/NOTICE /opt/refactoringminer/licenses/swc4j/
-    rm -rf /opt/refactoringminer-patch
-    grep -q "^refactoringminer=${RM_VERSION}$" /opt/refactoringminer/VERSION
-
-    chmod +x /opt/refactoringminer/bin/RefactoringMiner
     pip install --no-cache-dir \
         "mongoengine>=0.23.1" \
         "pymongo>=3.12.2" \

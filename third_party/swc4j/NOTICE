@@ -1,14 +1,15 @@
-swc4j-2.3.0.jar in this package is a modified build of swc4j 2.3.0
-(https://github.com/caoccao/swc4j, Apache License 2.0, see LICENSE-swc4j).
+swc4j-2.3.0.jar of the release v2.3.0-smartshark.1 is a modified build of swc4j 2.3.0
+(https://github.com/caoccao/swc4j, Apache License 2.0, see LICENSE-swc4j). It is not an
+official swc4j release.
 
 Modification: its native library is built against a patched swc_ecma_parser 27.0.7
 (https://github.com/swc-project/swc, Apache License 2.0, see LICENSE-swc) that fixes
 parser panics on JSX namespaced member expressions and numeric character entities.
 
 Sources of the modified build:
-- swc4j: https://github.com/l-schulte/swc4j, branch fix/jsx-parser-panics-2.3.0,
-  commit e7f4d4cc1648779b18e7a0628bf0df0e2aa4ecf6 (on top of swc4j 2.3.0)
-- swc: https://github.com/l-schulte/swc, branch patch-swc-ecma-parser-27.0.7,
+- swc4j: https://github.com/smartshark/swc4j, tag v2.3.0-smartshark.1,
+  commit 125c00fbbd797f3db790e7ddf00b5db134455519 (on top of swc4j 2.3.0)
+- swc: https://github.com/smartshark/swc, tag swc_ecma_parser-27.0.7-smartshark.1,
   commit fc0fc1cbb42951d8ecd689558bdfe04bf57f0169 (on top of swc_ecma_parser 27.0.7)
 
 The jar contains only the linux-x86_64 native library.
