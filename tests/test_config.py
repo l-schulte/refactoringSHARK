@@ -1,16 +1,7 @@
 import argparse
 import os
-import sys
 import unittest
-from unittest.mock import patch, MagicMock
-
-if "mongoengine" not in sys.modules:
-    sys.modules["mongoengine"] = MagicMock()
-
-if "pycoshark" not in sys.modules:
-    sys.modules["pycoshark"] = MagicMock()
-    sys.modules["pycoshark.utils"] = MagicMock()
-    sys.modules["pycoshark.mongomodels"] = MagicMock()
+from unittest.mock import patch
 
 from refactoringSHARK.config import Config
 
