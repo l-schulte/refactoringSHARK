@@ -68,8 +68,8 @@ def _resolve_hunks(refactoring, containers):
         ("right", "rightSideLocations", False, AFTER),
     ):
         for location in refactoring[location_key]:
-            container = containers.get(location["filePath"])
-            if container is None:
+            file_hunks = containers[side].get(location["filePath"])
+            if file_hunks is None:
                 if (refactoring["type"], side) in MISSING_PATH_ALLOWLIST:
                     log.debug("allowed missing container for %s at %s", location["filePath"], side)
                     continue
@@ -77,7 +77,7 @@ def _resolve_hunks(refactoring, containers):
                     "no changed file '%s' for %s side of '%s' (%s)"
                     % (location["filePath"], side, refactoring["type"], refactoring["description"])
                 )
-            affected = _affected_hunks(location, container["hunks"], use_old)
+            affected = _affected_hunks(location, file_hunks, use_old)
             if not affected:
                 log.warning(
                     "no overlapping hunk in '%s' for %s side of '%s' (lines %s-%s)",

@@ -33,11 +33,13 @@ def get_commits(vcs_system):
 
 
 def get_hunk_containers(commit):
-    """Build a mapping of file path to the file action and hunks of the commit.
+    """Return the commit's hunks by file path, separately for the files before ("left") and after ("right") the commit.
 
-    RefactoringMiner reports repository relative file paths, which are matched against ``File.path``.
+    This follows RefactoringMiner, whose left locations are lines of a file before the commit and whose right locations
+    are lines of a file after it. An old file can have several diffs: if it was split, vcsSHARK stores one rename per
+    new file, or a rename and copies. All of them are returned, because RefactoringMiner does not name a diff.
     """
-    containers = {}
+    containers = {"left": {}, "right": {}}
     query = {"commit_id": commit.id}
     if commit.parents:
         # vcsSHARK stores a merge's file actions once per parent; RefactoringMiner compares with the first parent only.
@@ -45,19 +47,24 @@ def get_hunk_containers(commit):
     file_actions = list(FileAction.objects(**query))
     log.debug("found %d file actions for commit %s", len(file_actions), commit.revision_hash)
 
+    renamed_file_ids = {file_action.old_file_id for file_action in file_actions if file_action.mode == "R"}
     for file_action in file_actions:
-        file = File.objects.get(id=file_action.file_id)
+        path = File.objects.get(id=file_action.file_id).path
         hunks = list(Hunk.objects(file_action_id=file_action.id))
-        container = {"file_action": file_action, "hunks": hunks}
-        containers[file.path] = container
-        log.debug("file action for '%s' has %d hunks", file.path, len(hunks))
+        log.debug("file action for '%s' (mode %s) has %d hunks", path, file_action.mode, len(hunks))
 
-        # A renamed file is stored on its new path only, but RefactoringMiner reports the old
-        # path for the before side, so also register the old path for mode R.
-        if file_action.mode == "R":
-            old_file = File.objects.get(id=file_action.old_file_id)
-            containers[old_file.path] = container
-            log.debug("registered old path '%s' of renamed file '%s'", old_file.path, file.path)
+        if file_action.mode != "D":
+            containers["right"][path] = hunks
+
+        if file_action.mode in ("M", "T", "D"):
+            old_path = path
+        elif file_action.mode == "R" or (file_action.mode == "C" and file_action.old_file_id in renamed_file_ids):
+            old_path = File.objects.get(id=file_action.old_file_id).path
+        else:
+            # Added files have no old side. Neither have copies of a file that still exists: its changes are in its own
+            # file action.
+            continue
+        containers["left"].setdefault(old_path, []).extend(hunks)
 
     return containers
 

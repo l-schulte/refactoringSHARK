@@ -128,8 +128,8 @@ class DatabaseTest(unittest.TestCase):
 
         containers = database.get_hunk_containers(self.commit)
 
-        self.assertIn("src/old.ts", containers)
-        self.assertIn("src/new.ts", containers)
+        self.assertEqual({"src/calculator.ts", "src/old.ts"}, set(containers["left"]))
+        self.assertEqual({"src/calculator.ts", "src/new.ts"}, set(containers["right"]))
 
         refactoring = dict(REFACTORING)
         refactoring["leftSideLocations"] = [dict(REFACTORING["leftSideLocations"][0], filePath="src/old.ts")]
@@ -139,3 +139,19 @@ class DatabaseTest(unittest.TestCase):
 
         self.assertEqual({hunk["mode"] for hunk in document.hunks}, {mapping.BEFORE, mapping.AFTER})
         self.assertTrue(all(hunk["hunk_id"] == rename_hunk.id for hunk in document.hunks))
+
+    def test_old_path_reused_by_a_new_file(self):
+        # x.js is renamed to x.cjs and a new x.js is added, as in matrix-js-sdk 7ef4062f.
+        reused = File(vcs_system_ids=[self.vcs_system.id], path="x.js").save()
+        renamed = File(vcs_system_ids=[self.vcs_system.id], path="x.cjs").save()
+        hunk_ids = {}
+        for mode, file, old_file_id in (("R", renamed, reused.id), ("A", reused, None)):
+            action = FileAction(file_id=file.id, old_file_id=old_file_id, commit_id=self.commit.id, mode=mode).save()
+            hunk = Hunk(file_action_id=action.id, new_start=1, new_lines=1, old_start=1, old_lines=1, content="").save()
+            hunk_ids[mode] = [hunk.id]
+
+        containers = database.get_hunk_containers(self.commit)
+
+        self.assertEqual(hunk_ids["R"], [hunk.id for hunk in containers["left"]["x.js"]])
+        self.assertEqual(hunk_ids["A"], [hunk.id for hunk in containers["right"]["x.js"]])
+        self.assertEqual(hunk_ids["R"], [hunk.id for hunk in containers["right"]["x.cjs"]])

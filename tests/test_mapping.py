@@ -12,6 +12,10 @@ def _hunk(old_start, old_lines, new_start, new_lines, hunk_id="hunk-1"):
     )
 
 
+def _containers(hunk):
+    return {"left": {"src/a.ts": [hunk]}, "right": {"src/a.ts": [hunk]}}
+
+
 def _location(file_path, start_line, end_line):
     return {
         "filePath": file_path,
@@ -28,7 +32,7 @@ class MappingTest(unittest.TestCase):
         self.assertEqual(mapping.normalize_type("Move And Rename Class"), "move_and_rename_class")
 
     def test_resolve_hunks_matches_both_sides(self):
-        containers = {"src/a.ts": {"hunks": [_hunk(10, 5, 10, 5)]}}
+        containers = _containers(_hunk(10, 5, 10, 5))
         refactoring = {
             "type": "Rename Method",
             "description": "Rename Method a renamed to b",
@@ -43,7 +47,7 @@ class MappingTest(unittest.TestCase):
         self.assertTrue(all(hunk["hunk_id"] == "hunk-1" for hunk in hunks))
 
     def test_resolve_hunks_ignores_non_overlapping_hunk(self):
-        containers = {"src/a.ts": {"hunks": [_hunk(50, 5, 50, 5)]}}
+        containers = _containers(_hunk(50, 5, 50, 5))
         refactoring = {
             "type": "Rename Method",
             "description": "Rename Method a renamed to b",
@@ -56,7 +60,7 @@ class MappingTest(unittest.TestCase):
         self.assertEqual(hunks, [])
 
     def test_resolve_hunks_ignores_hunk_before_location(self):
-        containers = {"src/a.ts": {"hunks": [_hunk(10, 2, 10, 2)]}}
+        containers = _containers(_hunk(10, 2, 10, 2))
         refactoring = {
             "type": "Rename Method",
             "description": "Rename Method a renamed to b",
@@ -82,7 +86,7 @@ class MappingTest(unittest.TestCase):
         self.assertFalse(mapping._overlaps(11, 20, 10, 0))
 
     def test_resolve_hunks_matches_hunk_ending_inside_location(self):
-        containers = {"src/a.ts": {"hunks": [_hunk(5, 10, 5, 10)]}}
+        containers = _containers(_hunk(5, 10, 5, 10))
         refactoring = {
             "type": "Rename Method",
             "description": "Rename Method a renamed to b",
@@ -103,4 +107,4 @@ class MappingTest(unittest.TestCase):
         }
 
         with self.assertRaises(mapping.MappingError):
-            mapping._resolve_hunks(refactoring, {})
+            mapping._resolve_hunks(refactoring, _containers(_hunk(10, 5, 10, 5)))
