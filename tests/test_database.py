@@ -72,13 +72,6 @@ class DatabaseTest(unittest.TestCase):
         self.assertEqual({hunk["mode"] for hunk in refactoring.hunks}, {mapping.BEFORE, mapping.AFTER})
         self.assertTrue(all(hunk["hunk_id"] == self.hunk.id for hunk in refactoring.hunks))
 
-    def test_ensure_refactoring_index_creates_the_delete_index_once(self):
-        database.ensure_refactoring_index()
-        database.ensure_refactoring_index()
-
-        keys = [info["key"] for info in Refactoring._get_collection().index_information().values()]
-        self.assertEqual(1, keys.count([("commit_id", 1), ("detection_tool", 1)]))
-
     def test_clear_and_store_is_idempotent(self):
         containers = database.get_hunk_containers(self.commit)
 

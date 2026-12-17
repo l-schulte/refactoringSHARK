@@ -65,8 +65,6 @@ def run(args):
     vcs_system = database.get_vcs_system(project, cfg.url)
     log.debug("vcs system '%s' has id %s", vcs_system.url, vcs_system.id)
 
-    database.ensure_refactoring_index()
-
     cfg.max_document_size = database.max_document_size()
     log.debug("server accepts documents up to %d bytes", cfg.max_document_size)
 

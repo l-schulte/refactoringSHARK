@@ -16,7 +16,7 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: |
-          pip install "pycoshark @ git+https://github.com/smartshark/pycoSHARK.git@2.0.2"
+          pip install "pycoshark @ git+https://github.com/smartshark/pycoSHARK.git@a4f40fae45f113be263699c3b3a3d3ea398728b9"
           pip install ".[test]"
       - name: Run unit and cached-commit tests
         run: python -m unittest discover -v

@@ -19,7 +19,7 @@ RUN bash /refactoringSHARK/install_refactoringminer.sh
 RUN pip install --no-cache-dir \
     "mongoengine>=0.23.1" \
     "pymongo>=3.12.2" \
-    "pycoshark @ git+https://github.com/smartshark/pycoSHARK.git@2.0.2"
+    "pycoshark @ git+https://github.com/smartshark/pycoSHARK.git@a4f40fae45f113be263699c3b3a3d3ea398728b9"
 
 ARG PYCOSHARK_SPEC=""
 COPY . /refactoringSHARK

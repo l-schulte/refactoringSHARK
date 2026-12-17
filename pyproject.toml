@@ -12,7 +12,7 @@ classifiers = ["License :: OSI Approved :: Apache Software License"]
 dependencies = [
     "mongoengine>=0.23.1",
     "pymongo>=3.12.2",
-    "pycoshark>=2.0.2",
+    "pycoshark>=2.1.0",
 ]
 
 [project.optional-dependencies]

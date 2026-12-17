@@ -5,7 +5,7 @@ Collect refactorings for smartSHARK with [RefactoringMiner](https://github.com/t
 refactoringSHARK runs RefactoringMiner on each revision of a repository and stores the detected refactorings in the `refactoring` collection, linked to the commit and to the hunks they touch. It supports all languages RefactoringMiner parses, including JavaScript and TypeScript.
 
 ## Requirements
-- Python 3.10+ with the dependencies from `pyproject.toml` (including pycoSHARK >= 2.0.2)
+- Python 3.10+ with the dependencies from `pyproject.toml` (including pycoSHARK >= 2.1.0)
 - Java 21+ and an extracted RefactoringMiner distribution (a release, or built with `./gradlew distZip`), pointed to by `REFACTORMINER_HOME` or `--refactoringminer-home`
 
 ## Install
