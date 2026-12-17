@@ -38,7 +38,11 @@ def get_hunk_containers(commit):
     RefactoringMiner reports repository relative file paths, which are matched against ``File.path``.
     """
     containers = {}
-    file_actions = list(FileAction.objects(commit_id=commit.id))
+    query = {"commit_id": commit.id}
+    if commit.parents:
+        # vcsSHARK stores a merge's file actions once per parent; RefactoringMiner compares with the first parent only.
+        query["parent_revision_hash"] = commit.parents[0]
+    file_actions = list(FileAction.objects(**query))
     log.debug("found %d file actions for commit %s", len(file_actions), commit.revision_hash)
 
     for file_action in file_actions:
