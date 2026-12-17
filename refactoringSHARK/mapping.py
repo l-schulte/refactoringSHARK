@@ -6,7 +6,8 @@ from pycoshark.mongomodels import Refactoring
 
 log = logging.getLogger("refactoringSHARK.mapping")
 
-DETECTION_TOOL = "RefactoringMiner"
+# The name rMineSHARK stored for RefactoringMiner; inducingSHARK and visualSHARK select refactorings by it.
+DETECTION_TOOL = "rMiner"
 BEFORE = "D"
 AFTER = "A"
 

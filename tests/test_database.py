@@ -66,7 +66,7 @@ class DatabaseTest(unittest.TestCase):
         refactoring = mapping.build_refactoring(self.commit, REFACTORING, containers)
 
         self.assertEqual(refactoring.type, "rename_method")
-        self.assertEqual(refactoring.detection_tool, "RefactoringMiner")
+        self.assertEqual(refactoring.detection_tool, "rMiner")
         self.assertEqual(refactoring.commit_id, self.commit.id)
         self.assertEqual(len(refactoring.hunks), 2)
         self.assertEqual({hunk["mode"] for hunk in refactoring.hunks}, {mapping.BEFORE, mapping.AFTER})
